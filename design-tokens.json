@@ -1,0 +1,119 @@
+{
+  "version": "1.0-design-reference",
+  "source": "Figma PayDose v1 / Semantic",
+  "themes": {
+    "light": {
+      "background": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "raised": "#F6F8FC",
+      "text": "#11182D",
+      "muted": "#52607B",
+      "border": "#C5CDDA",
+      "primary": "#2045E8",
+      "onPrimary": "#FFFFFF",
+      "accent": "#FFAD42",
+      "onAccent": "#11182D",
+      "link": "#2045E8",
+      "tint": "#EEF1FF",
+      "warm": "#FFF2DF",
+      "success": "#17643D",
+      "successPanel": "#D5F59B",
+      "error": "#B42318",
+      "errorPanel": "#FDECEA"
+    },
+    "dark": {
+      "background": "#0D1220",
+      "surface": "#171F30",
+      "raised": "#202A3D",
+      "text": "#F4F6FF",
+      "muted": "#A9B6CD",
+      "border": "#35415A",
+      "primary": "#2045E8",
+      "onPrimary": "#FFFFFF",
+      "accent": "#FFAD42",
+      "onAccent": "#11182D",
+      "link": "#AABEFF",
+      "tint": "#25345F",
+      "warm": "#3A2C1B",
+      "success": "#94E2AF",
+      "successPanel": "#D5F59B",
+      "error": "#FFB4AB",
+      "errorPanel": "#45252B"
+    }
+  },
+  "spacing": {
+    "4": 4,
+    "8": 8,
+    "12": 12,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "32": 32
+  },
+  "radius": {
+    "card": 20,
+    "control": 28
+  },
+  "size": {
+    "tapMin": 44,
+    "button": 56,
+    "nav": 90
+  },
+  "typography": {
+    "Display": {
+      "family": "Barlow Condensed",
+      "style": "Black",
+      "fontSize": 48,
+      "lineHeight": 52
+    },
+    "Heading": {
+      "family": "Bricolage Grotesque",
+      "style": "ExtraBold",
+      "fontSize": 30,
+      "lineHeight": 38
+    },
+    "Section": {
+      "family": "Bricolage Grotesque",
+      "style": "ExtraBold",
+      "fontSize": 19,
+      "lineHeight": 24
+    },
+    "Balance": {
+      "family": "Space Grotesk",
+      "style": "Bold",
+      "fontSize": 48,
+      "lineHeight": 58
+    },
+    "Body": {
+      "family": "Inter",
+      "style": "Regular",
+      "fontSize": 16,
+      "lineHeight": 23
+    },
+    "Label": {
+      "family": "Inter",
+      "style": "Semi Bold",
+      "fontSize": 14,
+      "lineHeight": 20
+    },
+    "Caption": {
+      "family": "Inter",
+      "style": "Regular",
+      "fontSize": 12,
+      "lineHeight": 16
+    },
+    "Button": {
+      "family": "Inter",
+      "style": "Semi Bold",
+      "fontSize": 16,
+      "lineHeight": 20
+    }
+  },
+  "motion": {
+    "onboardingSlideMs": 280,
+    "balanceVisibilityMs": 220,
+    "themeDissolveMs": 250,
+    "splashApproxMs": 1900
+  },
+  "fixedErrorBadge": "#B42318"
+}
