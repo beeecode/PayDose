@@ -5,11 +5,12 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
-import { newAccount } from '@/data/new-account';
+import { useAccount } from '@/data/account';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
 
 export default function AccountCreatedScreen() {
+  const { firstName } = useAccount();
   const insets = useSafeAreaInsets();
 
   return (
@@ -26,7 +27,7 @@ export default function AccountCreatedScreen() {
         <Image source={require('@/assets/icons/person-blue.svg')} style={styles.personIcon} />
       </View>
       <Text style={styles.title} accessibilityRole="header">
-        Welcome, {newAccount.firstName}!
+        Welcome, {firstName}!
       </Text>
       <Text style={styles.subtitle}>Your PayDose account is ready.</Text>
 

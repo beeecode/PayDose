@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { type Theme, useTheme } from '@/hooks/use-theme';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
 
@@ -11,7 +12,7 @@ type Props = {
   onPress: () => void;
 };
 
-const looks = {
+const getLooks = (theme: Theme) => ({
   lime: {
     background: colors.brand.lime,
     text: colors.brand.ink,
@@ -31,16 +32,16 @@ const looks = {
     arrow: undefined,
   },
   pale: {
-    background: colors.light.tint,
-    text: colors.light.link,
+    background: theme.tint,
+    text: theme.link,
     circle: undefined,
     arrow: undefined,
   },
-};
+});
 
 // The main button. Only lime and dark have an arrow.
 export function Button({ title, color, small, onPress }: Props) {
-  const look = looks[color];
+  const look = getLooks(useTheme())[color];
 
   return (
     <Pressable
@@ -72,6 +73,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   plainButton: {
+    paddingHorizontal: 12,
     borderRadius: 14,
   },
   smallButton: {

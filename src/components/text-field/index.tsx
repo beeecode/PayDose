@@ -12,6 +12,7 @@ import {
 import { ErrorText } from '@/components/error-text';
 import { FieldLabel } from '@/components/field-label';
 import { Icon, type IconName } from '@/components/icon';
+import { type Theme, useTheme } from '@/hooks/use-theme';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
 
@@ -25,7 +26,7 @@ type Props = TextInputProps & {
 };
 
 // A box to type in, with a label above and an error below.
-// The prefix is fixed text at the start, like +234.
+// The prefix is fixed text at the start, like +234. With multiline, the box is taller.
 export function TextField({
   label,
   icon,
@@ -33,8 +34,11 @@ export function TextField({
   error,
   rightButton,
   inputRef,
+  multiline,
   ...inputProps
 }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [focused, setFocused] = useState(false);
   const ownRef = useRef<TextInputInstance>(null);
   const input = inputRef ?? ownRef;
@@ -47,19 +51,20 @@ export function TextField({
         accessible={false}
         onPress={() => input.current?.focus()}
         style={[styles.box, focused && styles.boxFocused, error && styles.boxError]}>
-        <View style={styles.icon}>
+        <View style={[styles.icon, multiline && styles.topIcon]}>
           <Icon name={icon} />
         </View>
         {prefix && <Text style={styles.prefix}>{prefix}</Text>}
         <TextInput
           {...inputProps}
+          multiline={multiline}
           ref={input}
           accessibilityLabel={prefix ? `${label}, starts with ${prefix}` : label}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholderTextColor={colors.light.muted}
-          keyboardAppearance="light"
-          style={styles.input}
+          placeholderTextColor={theme.muted}
+          keyboardAppearance={theme === colors.dark ? 'dark' : 'light'}
+          style={[styles.input, multiline && styles.tallInput]}
         />
         {rightButton}
       </Pressable>
@@ -69,40 +74,53 @@ export function TextField({
   );
 }
 
-const styles = StyleSheet.create({
-  box: {
-    minHeight: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingLeft: 47,
-    borderWidth: 1,
-    borderColor: colors.light.softBorder,
-    borderRadius: 14,
-    backgroundColor: colors.light.surface,
-  },
-  boxFocused: {
-    borderColor: colors.light.primary,
-  },
-  boxError: {
-    borderColor: colors.light.error,
-  },
-  icon: {
-    position: 'absolute',
-    left: 13,
-  },
-  prefix: {
-    marginRight: 6,
-    color: colors.light.text,
-    fontFamily: fonts.body,
-    fontSize: 16,
-  },
-  input: {
-    flex: 1,
-    alignSelf: 'stretch',
-    paddingLeft: 0,
-    paddingRight: 13,
-    color: colors.light.text,
-    fontFamily: fonts.body,
-    fontSize: 16,
-  },
-});
+const getStyles = (theme: Theme) =>
+  StyleSheet.create({
+    box: {
+      minHeight: 56,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingLeft: 47,
+      borderWidth: 1,
+      borderColor: theme.softBorder,
+      borderRadius: 14,
+      backgroundColor: theme.surface,
+    },
+    boxFocused: {
+      borderColor: theme.primary,
+    },
+    boxError: {
+      borderColor: theme.error,
+    },
+    icon: {
+      position: 'absolute',
+      left: 13,
+    },
+    topIcon: {
+      top: 16,
+    },
+    prefix: {
+      marginRight: 6,
+      color: theme.text,
+      fontFamily: fonts.body,
+      fontSize: 16,
+    },
+    input: {
+      flex: 1,
+      alignSelf: 'stretch',
+      paddingLeft: 0,
+      paddingRight: 13,
+      color: theme.text,
+      fontFamily: fonts.body,
+      fontSize: 16,
+    },
+    // Long text scrolls inside the box.
+    tallInput: {
+      minHeight: 100,
+      maxHeight: 160,
+      paddingTop: 16,
+      paddingBottom: 14,
+      lineHeight: 22,
+      textAlignVertical: 'top',
+    },
+  });

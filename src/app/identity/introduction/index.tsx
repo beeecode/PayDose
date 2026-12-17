@@ -5,8 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/button';
 import { FormPage } from '@/components/form-page';
 import { InfoBox } from '@/components/info-box';
-import { TextLink } from '@/components/text-link';
-import { openOnly } from '@/helpers/open-only';
+import { LogOutLink } from '@/components/log-out-link';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
 
@@ -23,9 +22,7 @@ export default function IdentityIntroductionScreen() {
             color="blue"
             onPress={() => router.push('/identity/nin')}
           />
-          <View style={styles.logOut}>
-            <TextLink title="Log out" onPress={() => openOnly('/onboarding/welcome')} />
-          </View>
+          <LogOutLink />
         </>
       }>
       <View style={styles.card}>
@@ -74,8 +71,5 @@ const styles = StyleSheet.create({
     right: 35,
     width: 28,
     height: 28,
-  },
-  logOut: {
-    marginBottom: 16,
   },
 });

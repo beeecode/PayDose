@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="130" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Money Split / reversed" opacity="0.055" clip-path="url(#clip0_0_361)">
+<path id="Vector" d="M0 0H60C75.913 0 91.1742 6.28275 102.426 17.4661C113.679 28.6495 120 43.8174 120 59.633H0V47.7064H44.4C48.4 47.7064 50.4 45.7187 50.4 41.7431C50.4 37.7676 48.4 35.7798 44.4 35.7798H0V0Z" fill="#FFF9EE"/>
+<path id="Vector_2" d="M0 70.367H120C120 78.1981 118.448 85.9525 115.433 93.1875C112.417 100.423 107.998 106.996 102.426 112.534C96.8549 118.071 90.2405 122.464 82.961 125.461C75.6815 128.458 67.8793 130 60 130H0V94.2202H44.4C48.4 94.2202 50.4 92.2324 50.4 88.2569C50.4 84.2813 48.4 82.2936 44.4 82.2936H0V70.367Z" fill="#FFAD42"/>
+</g>
+<defs>
+<clipPath id="clip0_0_361">
+<rect width="120" height="130" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -3,6 +3,7 @@ import { StyleSheet, Text, TextInput, type TextInputInstance, View } from 'react
 
 import { ErrorText } from '@/components/error-text';
 import { FieldLabel } from '@/components/field-label';
+import { type Theme, useTheme } from '@/hooks/use-theme';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
 
@@ -27,6 +28,8 @@ export function CodeInput({
   autoFocus,
   inputRef,
 }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [focused, setFocused] = useState(false);
 
   const isPin = kind === 'pin';
@@ -69,7 +72,7 @@ export function CodeInput({
           autoComplete={isPin ? 'off' : 'one-time-code'}
           secureTextEntry={isPin}
           keyboardType="number-pad"
-          keyboardAppearance="light"
+          keyboardAppearance={theme === colors.dark ? 'dark' : 'light'}
           caretHidden
           value={value}
           onChangeText={(text) => onChange(text.replace(/\D/g, '').slice(0, length))}
@@ -84,48 +87,49 @@ export function CodeInput({
   );
 }
 
-const styles = StyleSheet.create({
-  boxes: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  box: {
-    height: 62,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.light.softBorder,
-    borderRadius: 14,
-    backgroundColor: colors.light.surface,
-  },
-  boxActive: {
-    borderWidth: 2,
-    borderColor: colors.light.primary,
-    backgroundColor: colors.light.activeTint,
-  },
-  boxError: {
-    borderColor: colors.light.error,
-  },
-  digit: {
-    color: colors.light.text,
-    fontFamily: fonts.number,
-    fontSize: 22,
-    lineHeight: 27,
-  },
-  dot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: colors.light.text,
-  },
-  input: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    color: 'transparent',
-    // Tiny, so a tap always lands after the last digit.
-    fontSize: 1,
-  },
-});
+const getStyles = (theme: Theme) =>
+  StyleSheet.create({
+    boxes: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+    },
+    box: {
+      height: 62,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: theme.softBorder,
+      borderRadius: 14,
+      backgroundColor: theme.surface,
+    },
+    boxActive: {
+      borderWidth: 2,
+      borderColor: theme.link,
+      backgroundColor: theme.activeTint,
+    },
+    boxError: {
+      borderColor: theme.error,
+    },
+    digit: {
+      color: theme.text,
+      fontFamily: fonts.number,
+      fontSize: 22,
+      lineHeight: 27,
+    },
+    dot: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      backgroundColor: theme.text,
+    },
+    input: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      color: 'transparent',
+      // Tiny, so a tap always lands after the last digit.
+      fontSize: 1,
+    },
+  });

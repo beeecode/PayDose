@@ -6,6 +6,7 @@ import { Button } from '@/components/button';
 import { FormPage } from '@/components/form-page';
 import { LoginLink } from '@/components/login-link';
 import { TextField } from '@/components/text-field';
+import { updateAccount } from '@/data/account';
 import { isMobileNumber } from '@/helpers/contact';
 
 export default function PhoneNumberScreen() {
@@ -20,7 +21,9 @@ export default function PhoneNumberScreen() {
 
   function sendCode() {
     if (isMobileNumber(phone)) {
-      const lastDigits = phone.replace(/\D/g, '').slice(-4);
+      const digits = phone.replace(/\D/g, '');
+      const lastDigits = digits.slice(-4);
+      updateAccount({ phone: digits });
       router.push({ pathname: '/register/phone-code', params: { lastDigits } });
     } else {
       setError('Enter a number like 803 123 4567.');

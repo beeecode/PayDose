@@ -9,7 +9,7 @@ import {
 
 import { Icon } from '@/components/icon';
 import { TextField } from '@/components/text-field';
-import { colors } from '@/theme/colors';
+import { useTheme } from '@/hooks/use-theme';
 import { fonts } from '@/theme/fonts';
 
 type Props = TextInputProps & {
@@ -20,6 +20,7 @@ type Props = TextInputProps & {
 
 // A text field that hides what is typed, with a button to show it.
 export function PasswordField(props: Props) {
+  const theme = useTheme();
   const [visible, setVisible] = useState(false);
 
   return (
@@ -35,7 +36,11 @@ export function PasswordField(props: Props) {
           accessibilityLabel={visible ? 'Hide password' : 'Show password'}
           onPress={() => setVisible(!visible)}
           style={styles.button}>
-          {visible ? <Text style={styles.hide}>Hide</Text> : <Icon name="eye" />}
+          {visible ? (
+            <Text style={[styles.hide, { color: theme.link }]}>Hide</Text>
+          ) : (
+            <Icon name="eye" />
+          )}
         </Pressable>
       }
     />
@@ -51,7 +56,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   hide: {
-    color: colors.light.link,
     fontFamily: fonts.label,
     fontSize: 12,
     lineHeight: 17,

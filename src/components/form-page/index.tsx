@@ -13,25 +13,36 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BackButton } from '@/components/back-button';
+import { type HeaderAction, PageHeader } from '@/components/page-header';
+import { PageTitle } from '@/components/page-title';
 import { type Theme, useTheme } from '@/hooks/use-theme';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
 
 type Props = {
   header: string;
+  headerAction?: HeaderAction;
   step?: number;
-  title: string;
-  subtitle: string;
+  steps?: number;
+  // Some pages start without a title.
+  title?: string;
+  subtitle?: string;
   children: ReactNode;
   footer: ReactNode;
 };
 
-const steps = [1, 2, 3, 4, 5, 6];
-
 // The layout shared by the form screens.
-// Only the registration screens have steps.
-export function FormPage({ header, step, title, subtitle, children, footer }: Props) {
+// Sign-up has 6 steps and creating a plan has 7. Other forms have none.
+export function FormPage({
+  header,
+  headerAction,
+  step,
+  steps = 6,
+  title,
+  subtitle,
+  children,
+  footer,
+}: Props) {
   const theme = useTheme();
   const styles = getStyles(theme);
   const insets = useSafeAreaInsets();
@@ -39,6 +50,7 @@ export function FormPage({ header, step, title, subtitle, children, footer }: Pr
   const scroll = useRef<ScrollViewInstance>(null);
   const content = useRef<ViewInstance>(null);
   const visibleHeight = useRef(0);
+  const bars = Array.from({ length: steps }, (_, index) => index + 1);
 
   // The space left for the page gets smaller when the keyboard opens.
   function saveVisibleHeight(event: LayoutChangeEvent) {
@@ -66,13 +78,12 @@ export function FormPage({ header, step, title, subtitle, children, footer }: Pr
       <StatusBar style={theme === colors.dark ? 'light' : 'dark'} />
 
       <View style={styles.header}>
-        <BackButton color="white" outlined />
-        <Text style={styles.headerText}>{header}</Text>
+        <PageHeader action={headerAction}>{header}</PageHeader>
       </View>
 
       {step && (
         <View style={styles.bars}>
-          {steps.map((bar) => (
+          {bars.map((bar) => (
             <View
               key={bar}
               style={[styles.bar, bar < step && styles.barDone, bar === step && styles.barCurrent]}
@@ -92,13 +103,10 @@ export function FormPage({ header, step, title, subtitle, children, footer }: Pr
           style={[styles.content, !step && styles.contentWithoutSteps]}>
           {step && (
             <Text style={styles.step}>
-              STEP {step} OF {steps.length}
+              STEP {step} OF {steps}
             </Text>
           )}
-          <Text style={styles.title} accessibilityRole="header">
-            {title}
-          </Text>
-          <Text style={styles.subtitle}>{subtitle}</Text>
+          {title && <PageTitle title={title} subtitle={subtitle} />}
           {children}
         </View>
       </ScrollView>
@@ -115,18 +123,7 @@ const getStyles = (theme: Theme) =>
       backgroundColor: theme.background,
     },
     header: {
-      minHeight: 48,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 13,
       paddingHorizontal: 20,
-    },
-    headerText: {
-      flex: 1,
-      color: theme.text,
-      fontFamily: fonts.label,
-      fontSize: 15,
-      lineHeight: 18,
     },
     bars: {
       flexDirection: 'row',
@@ -156,23 +153,10 @@ const getStyles = (theme: Theme) =>
       paddingTop: 30,
     },
     step: {
-      color: theme.primary,
+      color: theme.link,
       fontFamily: fonts.label,
       fontSize: 12,
       lineHeight: 15,
-    },
-    title: {
-      color: theme.text,
-      fontFamily: fonts.heading,
-      fontSize: 26,
-      lineHeight: 32,
-      letterSpacing: -0.825,
-    },
-    subtitle: {
-      color: theme.muted,
-      fontFamily: fonts.body,
-      fontSize: 15,
-      lineHeight: 23,
     },
     footer: {
       gap: 12,

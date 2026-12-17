@@ -17,7 +17,7 @@ export default function TabsLayout() {
 
   return (
     <Tabs>
-      <TabSlot />
+      <TabSlot style={styles.page} />
       <TabList style={[styles.bar, { bottom }]}>
         <TabTrigger name="home" href="/home" asChild>
           <TabButton title="Home" icon="home" />
@@ -41,6 +41,10 @@ export default function TabsLayout() {
 
 const getStyles = (theme: Theme) =>
   StyleSheet.create({
+    // Keeps the page as tall as the screen, so long pages can scroll.
+    page: {
+      flex: 1,
+    },
     bar: {
       position: 'absolute',
       left: 12,

@@ -7,14 +7,13 @@ import { FormPage } from '@/components/form-page';
 import { PasswordField } from '@/components/password-field';
 import { TextField } from '@/components/text-field';
 import { TextLink } from '@/components/text-link';
-import { newAccount } from '@/data/new-account';
+import { useAccount } from '@/data/account';
 import { isEmail, isMobileNumber } from '@/helpers/contact';
+import { isCorrectPassword } from '@/helpers/is-correct-password';
 import { openOnly } from '@/helpers/open-only';
 
-// In the demo, every password works except this one.
-const WRONG_PASSWORD = 'wrong';
-
 export default function LoginScreen() {
+  const { verified } = useAccount();
   const [account, setAccount] = useState('');
   const [password, setPassword] = useState('');
   const [accountError, setAccountError] = useState('');
@@ -39,10 +38,10 @@ export default function LoginScreen() {
       setAccountError('Enter your email or phone number.');
     } else if (!password) {
       setPasswordError('Enter your password.');
-    } else if (password === WRONG_PASSWORD) {
+    } else if (!isCorrectPassword(password)) {
       setPasswordError('Those details do not match. Try again.');
     } else {
-      openOnly(newAccount.verified ? '/home' : '/identity/introduction');
+      openOnly(verified ? '/home' : '/identity/introduction');
     }
   }
 

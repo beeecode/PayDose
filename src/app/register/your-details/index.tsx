@@ -5,7 +5,7 @@ import { Keyboard, type TextInputInstance } from 'react-native';
 import { Button } from '@/components/button';
 import { FormPage } from '@/components/form-page';
 import { TextField } from '@/components/text-field';
-import { newAccount } from '@/data/new-account';
+import { updateAccount } from '@/data/account';
 import { isEmail } from '@/helpers/contact';
 
 export default function YourDetailsScreen() {
@@ -27,7 +27,11 @@ export default function YourDetailsScreen() {
     if (firstNameError || lastNameError || emailError) {
       setShowErrors(true);
     } else {
-      newAccount.firstName = firstName.trim();
+      updateAccount({
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        email: email.trim(),
+      });
       router.push({ pathname: '/register/email-code', params: { email: email.trim() } });
     }
   }

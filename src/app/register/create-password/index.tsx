@@ -1,8 +1,14 @@
 import { router } from 'expo-router';
 
 import { PasswordPage } from '@/components/password-page';
+import { updateAccount } from '@/data/account';
 
 export default function CreatePasswordScreen() {
+  function savePassword(password: string) {
+    updateAccount({ password });
+    router.push('/register/create-pin');
+  }
+
   return (
     <PasswordPage
       header="Create account"
@@ -11,7 +17,7 @@ export default function CreatePasswordScreen() {
       subtitle="Use a strong, unique password."
       label="Password"
       buttonTitle="Continue"
-      onDone={() => router.push('/register/create-pin')}
+      onDone={savePassword}
     />
   );
 }

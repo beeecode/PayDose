@@ -2,6 +2,7 @@ import { BarlowCondensed_900Black } from '@expo-google-fonts/barlow-condensed/90
 import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { PlusJakartaSans_700Bold } from '@expo-google-fonts/plus-jakarta-sans/700Bold';
 import { SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk/700Bold';
 
@@ -11,6 +12,7 @@ export const fontFiles = {
   BricolageGrotesque_800ExtraBold,
   Inter_400Regular,
   Inter_600SemiBold,
+  Inter_700Bold,
   PlusJakartaSans_700Bold,
   SpaceGrotesk_700Bold,
 };
@@ -22,5 +24,6 @@ export const fonts = {
   heading: 'BricolageGrotesque_800ExtraBold',
   body: 'Inter_400Regular',
   label: 'Inter_600SemiBold',
+  bold: 'Inter_700Bold',
   number: 'SpaceGrotesk_700Bold',
 };

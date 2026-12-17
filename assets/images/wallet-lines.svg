@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="165" height="118" viewBox="0 0 165 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Subtle background lines" clip-path="url(#clip0_0_200)">
+<path id="Vector" opacity="0.17" d="M38.4295 36.9622L141.71 5.3861C151.745 2.31813 162.367 7.96593 165.435 18.0008L175.715 51.6245C178.783 61.6594 173.135 72.2814 163.1 75.3494L59.8194 106.926C49.7845 109.993 39.1625 104.346 36.0946 94.3108L25.8148 60.6871C22.7468 50.6522 28.3946 40.0302 38.4295 36.9622Z" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="#2045E8"/>
+<path id="Vector_2" opacity="0.1326" d="M60.3209 47.0004L163.602 15.4243C173.637 12.3563 184.259 18.0041 187.327 28.039L197.606 61.6627C200.674 71.6976 195.027 82.3196 184.992 85.3875L81.7108 116.964C71.6759 120.032 61.054 114.384 57.986 104.349L47.7062 70.7253C44.6382 60.6904 50.286 50.0684 60.3209 47.0004Z" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="#2045E8"/>
+<path id="Vector_3" opacity="0.0952" d="M82.2124 57.0386L185.493 25.4625C195.528 22.3945 206.15 28.0423 209.218 38.0772L219.498 71.7009C222.566 81.7358 216.918 92.3578 206.883 95.4257L103.602 127.002C93.5674 130.07 82.9454 124.422 79.8774 114.387L69.5976 80.7635C66.5297 70.7286 72.1775 60.1066 82.2124 57.0386Z" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="#2045E8"/>
+<path id="Vector_4" opacity="0.119" d="M87 59H177" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="#2045E8"/>
+</g>
+<defs>
+<clipPath id="clip0_0_200">
+<rect width="165" height="118" fill="white"/>
+</clipPath>
+</defs>
+</svg>

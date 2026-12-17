@@ -22,7 +22,9 @@ type Props = {
   subtitle: string;
   label: string;
   buttonTitle: string;
-  onDone: () => void;
+  // The new password must be different from this one.
+  oldPassword?: string;
+  onDone: (password: string) => void;
 };
 
 // The page for choosing a password and typing it again.
@@ -33,6 +35,7 @@ export function PasswordPage({
   subtitle,
   label,
   buttonTitle,
+  oldPassword,
   onDone,
 }: Props) {
   const [password, setPassword] = useState('');
@@ -40,7 +43,8 @@ export function PasswordPage({
   const [showErrors, setShowErrors] = useState(false);
   const confirmInput = useRef<TextInputInstance>(null);
 
-  const passwordError = checkPassword(password);
+  const isOld = password !== '' && password === oldPassword;
+  const passwordError = isOld ? 'You use this password now.' : checkPassword(password);
   const confirmError = confirm === password ? '' : 'The passwords do not match.';
 
   function next() {
@@ -49,7 +53,7 @@ export function PasswordPage({
     if (passwordError || confirmError) {
       setShowErrors(true);
     } else {
-      onDone();
+      onDone(password);
     }
   }
 
