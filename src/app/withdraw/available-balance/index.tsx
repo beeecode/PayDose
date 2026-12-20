@@ -32,9 +32,9 @@ export default function AvailableBalanceScreen() {
         />
       )}
       <InfoBox
-        color="warm"
-        title="Leave enough for the fee"
-        text="Your withdrawal and the fee must fit your available balance. The fee is ₦0 (sample)."
+        color="plain"
+        title="Withdrawals are free"
+        text="PayDose charges no fee to send money to your bank account."
       />
     </FormPage>
   );

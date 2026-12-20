@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { DetailList } from '@/components/detail-list';
+import { ProfilePicture } from '@/components/profile-picture';
 import { Sheet } from '@/components/sheet';
 import { type BankAccount, useAccount } from '@/data/account';
 import { getWithdrawal } from '@/data/withdrawal';
@@ -36,7 +37,7 @@ export function ReviewWithdrawalSheet({ visible, bankAccount, onConfirm, onClose
       <View style={styles.card}>
         <Text style={styles.small}>From</Text>
         <View style={styles.row}>
-          {initials}
+          <ProfilePicture size={38} />
           <View style={styles.text}>
             <Text style={styles.name}>You</Text>
             <Text style={styles.small}>Your PayDose wallet</Text>
@@ -72,13 +73,13 @@ export function ReviewWithdrawalSheet({ visible, bankAccount, onConfirm, onClose
           details={[
             { label: 'Amount', value: toNaira(amount) },
             { label: 'Payment method', value: 'Wallet' },
-            { label: 'Transfer fee (demo)', value: toNaira(0) },
+            { label: 'Transfer fee', value: 'Free' },
             { label: 'Total amount', value: toNaira(amount), important: true },
           ]}
         />
       </View>
       <Text style={[styles.small, styles.note]}>
-        Demo fee. Check the actual fee before confirming.
+        Withdrawals are free. Check the bank account before confirming.
       </Text>
       <Button title="Enter PIN" color="blue" small onPress={onConfirm} />
     </Sheet>

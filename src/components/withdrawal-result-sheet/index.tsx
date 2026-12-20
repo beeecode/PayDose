@@ -52,7 +52,7 @@ export function WithdrawalResultSheet() {
             details={[
               { label: 'Amount', value: toNaira(amount) },
               { label: 'Recipient', value: name },
-              { label: 'Transfer fee', value: toNaira(0) },
+              { label: 'Transfer fee', value: 'Free' },
               { label: 'Total amount', value: toNaira(amount), important: true },
             ]}
           />

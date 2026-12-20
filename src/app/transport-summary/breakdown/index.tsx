@@ -22,6 +22,7 @@ export default function BalanceBreakdownScreen() {
   const availablePart = getPercent(available, total);
 
   const deposits = transactions.filter(({ kind }) => kind === 'deposit');
+  const fees = addAmounts(transactions.filter(({ kind }) => kind === 'fee'));
   const sent = transactions.filter(({ status }) => status === 'sent');
   // This money has left the wallet, but the bank has not confirmed it.
   const waiting = addAmounts(
@@ -59,6 +60,7 @@ export default function BalanceBreakdownScreen() {
             ...(waiting > 0
               ? [{ label: 'Withdrawals in progress', value: `−${money(waiting)}` }]
               : []),
+            ...(fees > 0 ? [{ label: 'PayDose fees', value: `−${money(fees)}` }] : []),
             { label: 'Saved fare', value: money(saved) },
             { label: 'Available balance', value: money(available) },
           ]}

@@ -11,7 +11,7 @@ import { getPlanTotals } from '@/helpers/plan';
 
 export default function SaveFareScreen() {
   const { available } = getAccount();
-  const { total } = getPlanTotals(getNewPlan());
+  const { total, fee, toPay } = getPlanTotals(getNewPlan());
 
   return (
     <FormPage
@@ -28,11 +28,11 @@ export default function SaveFareScreen() {
       <BalanceCard
         label="AVAILABLE BALANCE · DEMO"
         amount={available}
-        note={`Fare needed ${toNaira(total)}`}
+        note={`Total to pay ${toNaira(toPay)}`}
       />
       <InfoBox
         title="After starting"
-        text={`${toNaira(total)} saved · ${toNaira(available - total)} available (demo).`}
+        text={`${toNaira(total)} saved · ${toNaira(fee)} fee · ${toNaira(available - toPay)} available (demo).`}
       />
     </FormPage>
   );

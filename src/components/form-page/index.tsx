@@ -32,12 +32,12 @@ type Props = {
 };
 
 // The layout shared by the form screens.
-// Sign-up has 6 steps and creating a plan has 7. Other forms have none.
+// Sign-up has 5 steps and creating a plan has 7. Other forms have none.
 export function FormPage({
   header,
   headerAction,
   step,
-  steps = 6,
+  steps = 5,
   title,
   subtitle,
   children,

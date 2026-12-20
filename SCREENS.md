@@ -6,7 +6,7 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 
 **Status:** `Not started` → `Testing` → `Implemented`
 
-**Progress:** 103 of 103 implemented
+**Progress:** 102 of 102 implemented. Phone code (7) was removed, because codes go by email
 
 ## Stages
 
@@ -42,10 +42,10 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 
 | # | Screen | Figma | Notes | Status |
 |---|---|---|---|---|
-| 6 | Phone number | [02.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-450) | First form: text field and keyboard handling | Implemented |
-| 7 | Phone code | [02.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-482), [02.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-830) | Includes the wrong-code state | Implemented |
-| 8 | Your details | [02.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-523) |  | Implemented |
-| 9 | Email code | [02.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-562) | Six boxes like Phone code, with Resend countdown | Implemented |
+| 6 | Phone number | [02.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-450) | First form: text field and keyboard handling. The button is Continue, with no code | Implemented |
+| 7 | Phone code | [02.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-482), [02.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-830) | Removed: codes go by email, so the phone number is not checked with a code | Removed |
+| 8 | Your details | [02.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-523) | Also asks Male or Female, for the profile picture | Implemented |
+| 9 | Email code | [02.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-562) | Six boxes with Resend countdown. Wrong code in the demo: `000000` | Implemented |
 | 10 | Create password | [02.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-593) | Show/hide password | Implemented |
 | 11 | Create PIN | [02.07](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-631), [02.08](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-662) | New PIN and Confirm PIN on one page, easy PINs refused | Implemented |
 | 12 | Account created | [02.09](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-693) | Shows the first name. Sign-up pages close, so there is no going back | Implemented |
@@ -56,7 +56,7 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 |---|---|---|---|---|
 | 13 | Log in | [03.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-712) | Email or phone, with a wrong-details error | Implemented |
 | 14 | Forgot password | [03.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-740) | Filled in with what was typed on Log in | Implemented |
-| 15 | Reset code | [03.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-763) | Six boxes like Phone code, with Resend countdown | Implemented |
+| 15 | Reset code | [03.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-763) | Six boxes like Email code, with Resend countdown. The code always goes to the account's email | Implemented |
 | 16 | Reset password | [03.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-786), [03.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=35-813) | Includes the "Password updated" popup, on top of this page | Implemented |
 
 ## 4. Identity check
@@ -101,9 +101,9 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 | 37 | Dates and payday | [08.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-638) | The phone's own date picker. Starts tomorrow or later, up to 3 months. Counts the travel days | Implemented |
 | 38 | Release time | [08.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-676) | The phone's own time picker. Starts at 6:00 AM | Implemented |
 | 39 | Unused fare choice | [09.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-710), [09.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-751) | Keep in wallet is already chosen. The other choice returns unused fare at 11:59 PM | Implemented |
-| 40 | Review plan | [09.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-792), [09.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-829) | Popup with the real totals. Also shows the plan name | Implemented |
+| 40 | Review plan | [09.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-792), [09.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-829) | Popup with the real totals, the 1.5% PayDose fee and the total to pay. Also shows the plan name | Implemented |
 | 41 | Protection rules | [10.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-866), [10.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-894) | Shows the agreed rules. Step 7 of 7 | Implemented |
-| 42 | Save fare for plan | [10.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-922), [10.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-960) | Real balance, fare needed and what is left | Implemented |
+| 42 | Save fare for plan | [10.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-922), [10.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-960) | Real balance, the total to pay (fare and fee) and what is left | Implemented |
 | 43 | Not enough money | [10.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-998), [10.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1025) | Opens when the balance is too low. After adding money, "Continue my plan" comes back here | Implemented |
 | 44 | Confirm plan with PIN | [10.07](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1052), [10.08](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1078), [10.09](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1104), [10.10](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1125) | Includes the "Plan started" popup. The money moves after the PIN. In the demo, `0000` is wrong for the sample person | Implemented |
 
@@ -111,8 +111,8 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 
 | # | Screen | Figma | Notes | Status |
 |---|---|---|---|---|
-| 45 | New active plan | [11.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1146), [11.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1175) | Shown until the first fare release. The other pages of a running plan come after it | Implemented |
-| 46 | Home | [04.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=28-262), [04.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=86-1621) | The blue Home, shown while a plan is running. The eye hides every amount. Demo: press and hold the greeting to open the demo menu | Implemented |
+| 45 | New active plan | [11.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1146), [11.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1175) | Shown until the first fare release. The other pages of a running plan come after it. The first time, a popup offers phone notifications | Implemented |
+| 46 | Home | [04.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=28-262), [04.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=86-1621) | The blue Home, shown while a plan is running. The eye hides every amount. The profile picture sits top right. Demo: press and hold the greeting to open the demo menu | Implemented |
 | 47 | Wallet | [04.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=28-386) | Shown while a plan is running | Implemented |
 | 48 | Your plans | [11.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-382) | No "New plan" button while a plan is running | Implemented |
 | 49 | Plan details | [11.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1204) | The rules link no longer mentions early withdrawals | Implemented |
@@ -125,7 +125,7 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 | # | Screen | Figma | Notes | Status |
 |---|---|---|---|---|
 | 53 | Withdrawal amount | [13.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-558) | Our own number pad. "00" instead of ".", because amounts are whole naira. The smallest amount is ₦100 (sample) | Implemented |
-| 54 | Available balance explained | [13.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-618) | The fee is ₦0 (sample) | Implemented |
+| 54 | Available balance explained | [13.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-618) | Says withdrawals are free | Implemented |
 | 55 | Not enough available money | [13.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-649) | "Special access" wording removed | Implemented |
 | 56 | Choose bank | [13.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-693) | The sample person has one bank account. "Nigerian" and the "Preview" link removed | Implemented |
 | 57 | No bank account | [13.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-752) | Shown to a new person. "Add bank account" opens row 58 | Implemented |
@@ -133,7 +133,7 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 | 59 | Account number | [14.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-845) | Exactly 10 digits, shown while typing. A saved account is refused | Implemented |
 | 60 | Checking your bank | [14.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-875), [14.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-901), [14.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-950) | Includes the confirm and saved popups, in one sheet. The new account is chosen for the withdrawal. "Preview" buttons removed | Implemented |
 | 61 | Bank name mismatch | [14.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-927) | In the demo, `0000000000` causes it. "Get help" added | Implemented |
-| 62 | Review withdrawal | [15.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1077) | Popup on Choose your bank | Implemented |
+| 62 | Review withdrawal | [15.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1077) | Popup on Choose your bank. "From: You" shows the profile picture | Implemented |
 | 63 | Withdrawal PIN | [15.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1117), [15.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1149) | Includes the wrong-PIN state. "Preview incorrect PIN" became "Cancel withdrawal". Today's fare is used first | Implemented |
 | 64 | Sending your fare | [15.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1172), [15.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1196) | Includes the success popup. No back button. "Preview" buttons removed | Implemented |
 | 65 | Transfer pending | [15.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1219), [15.07](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1243), [15.08](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=55-1267) | Includes the failed and returned popups, in one popup. Choose "Is slow" or "Fails" in the demo menu to see it. Withdraw opens this page while a transfer is running | Implemented |
@@ -168,19 +168,19 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 
 | # | Screen | Figma | Notes | Status |
 |---|---|---|---|---|
-| 82 | Notification inbox | [19.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1505), [19.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1571), [19.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1635) | Opened with the bell, or from a card on the simple Home. New ones are highlighted. Alerts outside the app need the backend | Implemented |
+| 82 | Notification inbox | [19.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1505), [19.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1571), [19.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1635) | Opened with the bell, or from a card on the simple Home. New ones are highlighted. Each new one also shows on the phone if the user allowed it, and tapping it opens the details. Hidden amounts stay hidden. Sent from the phone itself; real push needs the backend | Implemented |
 | 83 | Notification details | [19.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1658), [19.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1683), [19.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=60-1707) | Opening one marks it read. Also used for deposits, failed and returned withdrawals, and the end of a plan | Implemented |
 
 ## 13. Profile and preferences
 
 | # | Screen | Figma | Notes | Status |
 |---|---|---|---|---|
-| 84 | Profile | [20.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-982) | Opens account details, security, preferences, help, terms and log out | Implemented |
+| 84 | Profile | [20.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-982) | Shows a male or female picture, as chosen at sign-up. Opens account details, security, preferences, help, terms and log out | Implemented |
 | 85 | Account settings | [20.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1096) | Adding a bank account from here returns to the list of accounts | Implemented |
-| 86 | Personal information | [20.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1151) | Phone and email are partly hidden. The name cannot be edited | Implemented |
+| 86 | Personal information | [20.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1151) | Phone and email are partly hidden. The name cannot be edited. Male or Female can be changed here, and the profile picture changes with it | Implemented |
 | 87 | Identity status | [20.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1180) | Shows only the last 4 digits of the NIN. No "Start verification", because everyone here is verified | Implemented |
-| 88 | Preferences | [20.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1248) | The app follows the phone until the user switches to light or dark here | Implemented |
-| 89 | Notification settings | [20.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1304), [20.07](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1331) | Only the daily fare reminder can be turned off. Save goes back | Implemented |
+| 88 | Preferences | [20.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1248) | The app follows the phone until the user turns the Dark mode switch on or off here | Implemented |
+| 89 | Notification settings | [20.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1304), [20.07](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1331) | Only the daily fare reminder can be turned off. Save goes back. If phone notifications are off, a box offers to turn them on or open the phone's settings | Implemented |
 | 90 | Privacy settings | [20.08](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1358), [20.09](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=63-1385) | The same setting as the eye on Home. Also opened from Security | Implemented |
 
 ## 14. Security
@@ -218,7 +218,7 @@ Each one is settled before the screen it affects.
 | 5 | The car artwork is cut off on its right side, in the original too | Place the cut at the edge of the screen, as in the updated design | Agreed |
 | All | Screens should not say PayDose is for Nigeria only | Leave out "Nigerian". Phone fields start with a fixed +234 | Agreed |
 | 5 | Move Easy still says "your own verified Nigerian bank account" | Say "Withdraw to your own verified bank account." | Agreed |
-| 11 | Figma confirms the PIN on a separate page, as step 7 of 7 | Use one page for both PINs, so registration has 6 steps | Agreed |
+| 11 | Figma confirms the PIN on a separate page, as step 7 of 7 | Use one page for both PINs. With the phone code removed, registration has 5 steps | Agreed |
 | 44, 63, 73 | Figma shows one field for the PIN | Use four boxes, like Create PIN | Agreed |
 | 12 | Figma has an "Explore first" button | Leave it out, so "Verify my identity" is the only button | Agreed |
 | 1–16 | No dark design for onboarding, registration and login | Keep these screens light. From 17 on, the app follows the phone's light or dark setting | Agreed |
@@ -239,5 +239,8 @@ Each one is settled before the screen it affects.
 | 49 | No design for skipping a day or changing a plan, both agreed rules | Build them from our existing components, with no new design | Agreed |
 | 74 | "Leftover saved fare follows your plan rules" is vague | Say it moves to the available balance the next day | Agreed |
 | 79 | No record design for unused fare returning to saved fare | Reuse the transaction details layout | Agreed |
-| Installable app | Android needs the `expo-system-ui` package to follow the phone's dark setting. Expo Go does not | Add it before we build an app you can install | Open |
-| Installable app | The app icon and the phone's launch screen still use Expo's default picture. Expo Go does not show them | Replace both before we build an app you can install | Open |
+| Installable app | Android needs the `expo-system-ui` package to follow the phone's dark setting. Expo Go does not | Added, with the app ID com.paydose.app and the build settings in eas.json | Agreed |
+| Installable app | The app icon and the phone's launch screen used Expo's default picture. Expo Go does not show them | Done: the icon is the PayDose mark on brand blue (#2045E8), with Android and web versions. The launch screen shows the PayDose logo on brand blue, the same size as the logo animation that follows. Check both in the first installable build | Agreed |
+| 36–44, 54, 65 | The fee. The demo shows ₦0 everywhere | Charge 1.5% of each plan from the first day, shown before the user agrees. Users then never see the price change after launch. The fee is added on top of the plan (and of each top-up), rounded up to whole naira and not refunded. Adding money and withdrawing are free. Now in the screens, with its own "PayDose fee" record in Activity | Agreed |
+| 6–7, 15 | Sign-in codes by text message cost money for each message | Send every code by email. Remove Phone code (7). The phone number is still asked for, with +234, but not checked with a code. Sign-up has 5 steps | Agreed |
+| 8, 84, 86 | The profile showed initials only | Ask Male or Female at sign-up and show a matching picture on Profile. It can be changed in Personal information | Agreed |

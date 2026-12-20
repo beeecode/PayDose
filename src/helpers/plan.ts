@@ -2,15 +2,18 @@ import { getNow } from '@/data/demo-day';
 import type { getNewPlan } from '@/data/new-plan';
 import type { getPlan } from '@/data/plan';
 import { addDays, formatDayAndMonth, formatTime, getTravelDays, startOfDay } from '@/helpers/dates';
+import { getFee } from '@/helpers/money';
 
 type NewPlan = ReturnType<typeof getNewPlan>;
 type Plan = ReturnType<typeof getPlan>;
 
-// Works out how much money a new plan needs.
+// Works out how much money a new plan needs. The fee comes on top of the saved fare.
 export function getPlanTotals({ morningFare, eveningFare, start, payday, days }: NewPlan) {
   const dailyFare = morningFare + eveningFare;
   const travelDays = start && payday ? getTravelDays(start, payday, days) : [];
-  return { dailyFare, travelDays, total: dailyFare * travelDays.length };
+  const total = dailyFare * travelDays.length;
+  const fee = getFee(total);
+  return { dailyFare, travelDays, total, fee, toPay: total + fee };
 }
 
 export type DayStatus = 'past' | 'ready' | 'saved' | 'skipped';
@@ -44,7 +47,9 @@ export function getTopUp({ days, payday, dailyFare }: Plan, count: number) {
     date = addDays(date, 1);
   }
   // The new payday is the day after the last new day.
-  return { newDays, newPayday: date, total: dailyFare * count };
+  const total = dailyFare * count;
+  const fee = getFee(total);
+  return { newDays, newPayday: date, total, fee, toPay: total + fee };
 }
 
 // Tomorrow · 6:00 AM, or 1 January · 6:00 AM

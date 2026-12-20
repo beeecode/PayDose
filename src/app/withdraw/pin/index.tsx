@@ -25,7 +25,7 @@ export default function WithdrawalPinScreen() {
       onCorrectPin={send}>
       <InfoBox
         title={`Total to pay · ${toNaira(amount)}`}
-        text="Demo fee: ₦0. Never share your PIN."
+        text="Withdrawals are free. Never share your PIN."
       />
     </PinPage>
   );

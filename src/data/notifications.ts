@@ -1,5 +1,6 @@
 import { getNow } from '@/data/demo-day';
 import { createStore } from '@/data/store';
+import { showOnPhone } from '@/helpers/phone-notifications';
 
 export type NotificationKind =
   | 'fareReady'
@@ -26,13 +27,15 @@ const notifications = createStore({ list: [] as Notification[] });
 export const useNotifications = () => notifications.use().list;
 export const resetNotifications = notifications.reset;
 
-// The date is now, unless another one is given.
+// The date is now, unless another one is given. It also shows on the phone.
 export function addNotification(
   details: Omit<Notification, 'id' | 'date' | 'read'> & { date?: Date },
 ) {
   const { list } = notifications.get();
   const id = String(list.length + 1);
-  notifications.update({ list: [{ date: getNow(), ...details, id, read: false }, ...list] });
+  const notification = { date: getNow(), ...details, id, read: false };
+  notifications.update({ list: [notification, ...list] });
+  showOnPhone(notification);
 }
 
 export function markRead(id: string) {

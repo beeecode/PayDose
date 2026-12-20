@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { BalanceCard } from '@/components/balance-card';
 import { FormPage } from '@/components/form-page';
 import { InfoBox } from '@/components/info-box';
+import { NotificationsSheet } from '@/components/notifications-sheet';
 import { useAccount } from '@/data/account';
 import { usePlan } from '@/data/plan';
 import { countDays, getNextRelease, getUnusedFareText } from '@/helpers/plan';
@@ -35,6 +36,7 @@ export default function PlanStartedScreen() {
         text={`${getNextRelease(plan)} · ${money(plan.dailyFare)}`}
       />
       <InfoBox color="warm" title="Unused fare" text={getUnusedFareText(plan.returnUnused)} />
+      <NotificationsSheet />
     </FormPage>
   );
 }

@@ -27,8 +27,8 @@ export default function TopUpScreen() {
 
   const count = Number(text);
   const valid = count > 0 && count <= MOST_DAYS;
-  const { newDays, newPayday, total } = getTopUp(plan, valid ? count : 0);
-  const notEnough = total > available;
+  const { newDays, newPayday, total, fee, toPay } = getTopUp(plan, valid ? count : 0);
+  const notEnough = toPay > available;
 
   function changeText(newText: string) {
     setText(newText.replace(/\D/g, ''));
@@ -41,7 +41,7 @@ export default function TopUpScreen() {
     } else if (!valid) {
       setError(`Add ${MOST_DAYS} days or fewer (sample).`);
     } else if (notEnough) {
-      setError(`You need ${toNaira(total - available)} more in your available balance.`);
+      setError(`You need ${toNaira(toPay - available)} more in your available balance.`);
     } else {
       Keyboard.dismiss();
       setReviewing(true);
@@ -58,7 +58,8 @@ export default function TopUpScreen() {
     const first = formatShortDate(newDays[0]);
     const last = formatShortDate(newDays[count - 1]);
     const days = count === 1 ? `The new day is ${first}.` : `New days: ${first} to ${last}.`;
-    return `${days} Your next payday becomes ${formatDate(newPayday)}.`;
+    const payday = `Your next payday becomes ${formatDate(newPayday)}.`;
+    return `${days} ${payday} You also pay a ${toNaira(fee)} PayDose fee (1.5%).`;
   }
 
   return (
@@ -96,7 +97,7 @@ export default function TopUpScreen() {
         ) : (
           <InfoBox
             title={`Each day costs ${toNaira(plan.dailyFare)}`}
-            text="New days come after your last travel day. Your next payday moves later."
+            text="New days come after your last travel day. Your next payday moves later. Each top-up has a 1.5% PayDose fee."
           />
         )}
         <InfoBox
@@ -109,6 +110,7 @@ export default function TopUpScreen() {
       <ReviewTopUpSheet
         visible={reviewing}
         total={total}
+        fee={fee}
         newPayday={newPayday}
         onConfirm={enterPin}
         onClose={() => setReviewing(false)}

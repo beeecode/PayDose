@@ -39,7 +39,7 @@ export default function CreatePinScreen() {
   return (
     <NewPinPage
       header="Create account"
-      step={6}
+      step={5}
       title="Your money. Your PIN."
       subtitle="Choose a 4-digit PIN to approve withdrawals and secure actions."
       buttonTitle="Create my account"

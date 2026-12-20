@@ -18,6 +18,7 @@ const info: Record<TransactionKind, TransactionInfo> = {
   withdrawal: { title: 'Fare withdrawal', icon: 'send', tab: 'out' },
   fareSaved: { title: 'Transport fare saved', icon: 'lock', tab: 'moves' },
   topUp: { title: 'Plan top-up', icon: 'lock', tab: 'moves' },
+  fee: { title: 'PayDose fee', icon: 'wallet', tab: 'out' },
   dailyFare: { title: 'Daily fare released', icon: 'calendar', tab: 'moves' },
   unusedFare: { title: 'Unused fare returned', icon: 'lock', tab: 'moves' },
   leftover: { title: 'Leftover fare moved', icon: 'wallet', tab: 'moves' },
@@ -29,6 +30,7 @@ export const getTransactionInfo = (kind: TransactionKind) => info[kind];
 export function getTransactionNote({ kind, date, status }: Transaction) {
   let result = 'Between balances';
   if (kind === 'deposit') result = 'Confirmed';
+  if (kind === 'fee') result = 'Paid';
   if (status) result = getReceiptStatus(status).title;
   return `${formatShortDate(date)} · ${result}`;
 }
@@ -36,6 +38,7 @@ export function getTransactionNote({ kind, date, status }: Transaction) {
 // The sign before the amount. A returned withdrawal did not change the balance.
 export function getTransactionSign({ kind, status }: Transaction) {
   if (kind === 'deposit') return '+';
+  if (kind === 'fee') return '−';
   return kind === 'withdrawal' && status !== 'returned' ? '−' : '';
 }
 
@@ -99,6 +102,14 @@ const details: Record<Exclude<TransactionKind, 'withdrawal'>, Details> = {
     type: 'Plan top-up',
     from: wallet,
     to: savedFare,
+  },
+  fee: {
+    title: 'Fee paid.',
+    message: '1.5% of your plan, shown before you agreed.',
+    status: { title: 'Paid', color: 'blue' },
+    type: 'PayDose fee (1.5%)',
+    from: wallet,
+    to: 'PayDose',
   },
   dailyFare: {
     title: 'Your fare is ready.',

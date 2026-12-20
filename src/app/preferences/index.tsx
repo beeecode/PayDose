@@ -1,10 +1,16 @@
 import { router } from 'expo-router';
 
-import { AppearanceCard } from '@/components/appearance-card';
 import { FormPage } from '@/components/form-page';
 import { IconCard } from '@/components/icon-card';
+import { SwitchCard } from '@/components/switch-card';
+import { updateSettings } from '@/data/settings';
+import { useTheme } from '@/hooks/use-theme';
+import { colors } from '@/theme/colors';
 
 export default function PreferencesScreen() {
+  // Follows the phone until the user turns it on or off here.
+  const isDark = useTheme() === colors.dark;
+
   return (
     <FormPage
       header="Preferences"
@@ -32,7 +38,12 @@ export default function PreferencesScreen() {
         color="plain"
         onPress={() => router.push('/notifications')}
       />
-      <AppearanceCard />
+      <SwitchCard
+        title="Dark mode"
+        note="Changes the app's colours straight away"
+        on={isDark}
+        onChange={(on) => updateSettings({ darkMode: on })}
+      />
     </FormPage>
   );
 }

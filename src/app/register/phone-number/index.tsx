@@ -19,12 +19,11 @@ export default function PhoneNumberScreen() {
     setError('');
   }
 
-  function sendCode() {
+  // Codes go by email, so the phone number is not checked with a code.
+  function next() {
     if (isMobileNumber(phone)) {
-      const digits = phone.replace(/\D/g, '');
-      const lastDigits = digits.slice(-4);
-      updateAccount({ phone: digits });
-      router.push({ pathname: '/register/phone-code', params: { lastDigits } });
+      updateAccount({ phone: phone.replace(/\D/g, '') });
+      router.push('/register/your-details');
     } else {
       setError('Enter a number like 803 123 4567.');
     }
@@ -38,7 +37,7 @@ export default function PhoneNumberScreen() {
       subtitle="Enter your phone number to create your account."
       footer={
         <>
-          <Button title="Send code" color="blue" onPress={sendCode} />
+          <Button title="Continue" color="blue" onPress={next} />
           <View style={styles.login}>
             <LoginLink />
           </View>

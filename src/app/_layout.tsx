@@ -3,6 +3,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
+import { useOpenTappedNotification } from '@/helpers/phone-notifications';
 import { fontFiles } from '@/theme/fonts';
 
 // Keep the phone's launch screen open until the fonts are ready.
@@ -12,6 +13,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [loaded, error] = useFonts(fontFiles);
   const ready = loaded || error;
+  useOpenTappedNotification();
 
   useEffect(() => {
     if (ready) {

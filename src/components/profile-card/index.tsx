@@ -2,25 +2,21 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { ProfilePicture } from '@/components/profile-picture';
 import { useAccount } from '@/data/account';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
 
-// The blue card with the user's name. It opens their details.
+// The blue card with the user's picture and name. It opens their details.
 export function ProfileCard() {
   const { firstName, lastName } = useAccount();
-  const initials = `${firstName[0]}${lastName[0]}`.toUpperCase();
 
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() => router.push('/account-settings/personal-information')}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
-      <View style={styles.avatar}>
-        <Text style={styles.initials} allowFontScaling={false}>
-          {initials}
-        </Text>
-      </View>
+      <ProfilePicture size={60} />
       <View style={styles.text}>
         <Text style={styles.name}>
           {firstName} {lastName}
@@ -52,20 +48,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.8,
-  },
-  avatar: {
-    width: 60,
-    height: 60,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 30,
-    backgroundColor: colors.brand.orange,
-  },
-  initials: {
-    color: colors.brand.ink,
-    fontFamily: fonts.label,
-    fontSize: 22,
-    lineHeight: 27,
   },
   text: {
     flex: 1,

@@ -6,7 +6,7 @@ import { getPlanTotals } from '@/helpers/plan';
 
 // Opens Save fare. If the balance is too low, it opens Not enough money.
 export function openSaveFare() {
-  const { total } = getPlanTotals(getNewPlan());
-  const enough = getAccount().available >= total;
+  const { toPay } = getPlanTotals(getNewPlan());
+  const enough = getAccount().available >= toPay;
   router.push(enough ? '/create-plan/save-fare' : '/create-plan/not-enough-money');
 }

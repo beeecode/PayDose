@@ -15,20 +15,23 @@ import { getTopUp } from '@/helpers/plan';
 export default function TopUpPinScreen() {
   const { count } = useLocalSearchParams<{ count: string }>();
   // Keeps the numbers on this screen after the plan changes.
-  const [{ newDays, newPayday, total }] = useState(() => getTopUp(getPlan(), Number(count)));
+  const [{ newDays, newPayday, total, fee, toPay }] = useState(() =>
+    getTopUp(getPlan(), Number(count)),
+  );
   const [savedBefore] = useState(getAccount().saved);
   const [added, setAdded] = useState(false);
 
   function addFare() {
     const { available, saved } = getAccount();
     const { travelDays, todaysFare } = getPlan();
-    updateAccount({ available: available - total, saved: saved + total });
+    updateAccount({ available: available - toPay, saved: saved + total });
+    addTransaction({ kind: 'fee', amount: fee });
     addTransaction({ kind: 'topUp', amount: total });
     updatePlan({
       travelDays: [...travelDays, ...newDays],
       payday: newPayday,
       // Today's fare is used last.
-      todaysFare: Math.min(todaysFare, available - total),
+      todaysFare: Math.min(todaysFare, available - toPay),
     });
     setAdded(true);
   }
@@ -44,7 +47,7 @@ export default function TopUpPinScreen() {
         header="Confirm top-up"
         title="Confirm your top-up."
         subtitle="Confirm the extra fare you want to save."
-        button={`Save ${toNaira(total)}`}
+        button={`Pay ${toNaira(toPay)}`}
         onCorrectPin={addFare}
       />
 
@@ -54,6 +57,7 @@ export default function TopUpPinScreen() {
         message="Your saved fare has increased."
         details={[
           { label: 'Top-up amount', value: toNaira(total) },
+          { label: 'PayDose fee (1.5%)', value: toNaira(fee) },
           { label: 'Previous saved fare', value: toNaira(savedBefore) },
           { label: 'Updated saved fare', value: toNaira(savedBefore + total), important: true },
         ]}

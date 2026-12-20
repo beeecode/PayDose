@@ -7,6 +7,7 @@ export type TransactionKind =
   | 'withdrawal'
   | 'fareSaved'
   | 'topUp'
+  | 'fee'
   | 'dailyFare'
   | 'unusedFare'
   | 'leftover';

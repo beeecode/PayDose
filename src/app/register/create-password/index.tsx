@@ -12,7 +12,7 @@ export default function CreatePasswordScreen() {
   return (
     <PasswordPage
       header="Create account"
-      step={5}
+      step={4}
       title="Create a password."
       subtitle="Use a strong, unique password."
       label="Password"

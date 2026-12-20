@@ -27,7 +27,7 @@ PayDose protects transport budgets and releases a scheduled daily allowance into
 - Strict reserve protection is intentional. Any exceptional access requires a documented, approved policy; the protected reserve must not become freely withdrawable just because a front-end control exists.
 - Withdrawals must go to the user's own verified bank account. Treat names and account details in screenshots as demo data.
 - An identity/funding provider is not selected. Verification states and assigned accounts are illustrative, not a claim that a bank or KYC service is connected.
-- The revenue model and actual fee policy are undecided. A zero fee shown in a sample does not promise fee-free service.
+- Fee policy (agreed 18 December 2026): 1.5% of each plan and top-up, added on top, charged from the first day and shown before the user agrees. Adding money and withdrawing are free.
 
 ### Reference fixture (not real money)
 

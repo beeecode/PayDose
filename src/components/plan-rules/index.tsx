@@ -18,7 +18,7 @@ export function PlanRules({ returnUnused }: { returnUnused: boolean }) {
       <InfoBox
         color="plain"
         title="Fees and leftover money"
-        text="Fees are ₦0 (sample). Leftover money becomes available the day after your plan ends."
+        text="PayDose charges 1.5% of the plan when you start it or add days. The fee is not refunded. Adding money and withdrawing are free. Leftover money becomes available the day after your plan ends."
       />
     </>
   );

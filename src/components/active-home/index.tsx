@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DemoMenuButton } from '@/components/demo-menu-button';
 import { HideAmountsButton } from '@/components/hide-amounts-button';
 import { PlanProgress } from '@/components/plan-progress';
+import { ProfilePicture } from '@/components/profile-picture';
 import { QuickAction } from '@/components/quick-action';
 import { TabStatusBar } from '@/components/tab-status-bar';
 import { WavingHand } from '@/components/waving-hand';
@@ -78,9 +79,8 @@ export function ActiveHome() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Profile"
-            onPress={() => router.navigate('/profile')}
-            style={[styles.circle, styles.profileCircle]}>
-            <Image source={require('@/assets/icons/person-duotone.svg')} style={styles.icon} />
+            onPress={() => router.navigate('/profile')}>
+            <ProfilePicture size={44} />
           </Pressable>
         </View>
 
@@ -315,9 +315,6 @@ const getStyles = (theme: Theme) =>
       height: 10,
       borderRadius: 5,
       backgroundColor: colors.brand.orange,
-    },
-    profileCircle: {
-      backgroundColor: colors.brand.softBlue,
     },
     icon: {
       width: 28,

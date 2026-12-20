@@ -24,7 +24,7 @@ export function PlanReview({ visible, onClose, onNext }: Props) {
   // The dates are always chosen before this opens.
   if (!plan.start || !plan.payday) return null;
 
-  const { dailyFare, travelDays, total } = getPlanTotals(plan);
+  const { dailyFare, travelDays, total, fee, toPay } = getPlanTotals(plan);
 
   return (
     <Sheet visible={visible} title="Review your plan" onClose={onClose}>
@@ -41,7 +41,9 @@ export function PlanReview({ visible, onClose, onNext }: Props) {
           { label: 'Daily fare', value: toNaira(dailyFare) },
           { label: 'Travel days', value: String(travelDays.length) },
           { label: 'Plan dates', value: formatPlanDates(plan.start, plan.payday) },
-          { label: 'Fare release time', value: formatTime(plan.releaseTime), important: true },
+          { label: 'Fare release time', value: formatTime(plan.releaseTime) },
+          { label: 'PayDose fee (1.5%)', value: toNaira(fee) },
+          { label: 'Total to pay', value: toNaira(toPay), important: true },
         ]}
       />
 

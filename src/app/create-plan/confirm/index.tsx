@@ -18,14 +18,15 @@ export default function ConfirmPlanScreen() {
   const [plan] = useState(getNewPlan);
   const [started, setStarted] = useState(false);
 
-  const { dailyFare, travelDays, total } = getPlanTotals(plan);
+  const { dailyFare, travelDays, total, fee, toPay } = getPlanTotals(plan);
   const unusedFareText = getUnusedFareText(plan.returnUnused);
 
   function startPlan() {
     if (!plan.payday) return;
 
     const { available, saved } = getAccount();
-    updateAccount({ available: available - total, saved: saved + total });
+    updateAccount({ available: available - toPay, saved: saved + total });
+    addTransaction({ kind: 'fee', amount: fee });
     addTransaction({ kind: 'fareSaved', amount: total });
     updatePlan({
       active: true,
@@ -55,10 +56,13 @@ export default function ConfirmPlanScreen() {
       <PinPage
         header="Activate plan"
         title="Confirm your plan."
-        subtitle="Check the fare amount and your unused fare choice."
+        subtitle="Check the amount and your unused fare choice."
         button="Activate plan"
         onCorrectPin={startPlan}>
-        <InfoBox title={`Save ${toNaira(total)}`} text={unusedFareText} />
+        <InfoBox
+          title={`Pay ${toNaira(toPay)}`}
+          text={`${toNaira(total)} saved fare and a ${toNaira(fee)} PayDose fee (1.5%). ${unusedFareText}`}
+        />
       </PinPage>
 
       <SuccessSheet
@@ -67,6 +71,7 @@ export default function ConfirmPlanScreen() {
         message="Your transport fare is now protected."
         details={[
           { label: 'Saved fare', value: toNaira(total) },
+          { label: 'PayDose fee (1.5%)', value: toNaira(fee) },
           { label: 'Daily fare', value: toNaira(dailyFare) },
           { label: 'Travel days', value: String(travelDays.length), important: true },
         ]}

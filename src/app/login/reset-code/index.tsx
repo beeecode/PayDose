@@ -7,7 +7,7 @@ export default function ResetCodeScreen() {
     <CodePage
       header="Recover account"
       title="Check your code."
-      subtitle="Enter the code sent to your email or phone."
+      subtitle="Enter the code sent to the email on your account."
       label="Reset code"
       buttonTitle="Verify code"
       onVerified={() => router.push('/login/reset-password')}

@@ -12,13 +12,14 @@ import { fonts } from '@/theme/fonts';
 type Props = {
   visible: boolean;
   total: number;
+  fee: number;
   newPayday: Date;
   onConfirm: () => void;
   onClose: () => void;
 };
 
 // Shows the balances before and after the top-up, before the PIN.
-export function ReviewTopUpSheet({ visible, total, newPayday, onConfirm, onClose }: Props) {
+export function ReviewTopUpSheet({ visible, total, fee, newPayday, onConfirm, onClose }: Props) {
   const styles = getStyles(useTheme());
   const { available, saved } = useAccount();
 
@@ -33,7 +34,12 @@ export function ReviewTopUpSheet({ visible, total, newPayday, onConfirm, onClose
         details={[
           { label: 'Current saved fare', value: toNaira(saved) },
           { label: 'Top-up amount', value: toNaira(total) },
-          { label: 'Balance after top-up', value: toNaira(available - total), important: true },
+          { label: 'PayDose fee (1.5%)', value: toNaira(fee) },
+          {
+            label: 'Balance after top-up',
+            value: toNaira(available - total - fee),
+            important: true,
+          },
         ]}
       />
       <View style={[styles.box, styles.note]}>

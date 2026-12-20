@@ -1,14 +1,15 @@
 import { StyleSheet, View } from 'react-native';
 
 import { FormPage } from '@/components/form-page';
+import { GenderChoice } from '@/components/gender-choice';
 import { InfoBox } from '@/components/info-box';
 import { PillButton } from '@/components/pill-button';
-import { useAccount } from '@/data/account';
+import { updateAccount, useAccount } from '@/data/account';
 import { hideEmail, hidePhone } from '@/helpers/contact';
 import { openSupport } from '@/helpers/open-support';
 
 export default function PersonalInformationScreen() {
-  const { firstName, lastName, phone, email } = useAccount();
+  const { firstName, lastName, phone, email, gender } = useAccount();
 
   return (
     <FormPage
@@ -19,6 +20,10 @@ export default function PersonalInformationScreen() {
       <InfoBox title="Account name" text={`${firstName} ${lastName}`} />
       <InfoBox title="Phone number" text={hidePhone(phone)} />
       <InfoBox title="Email" text={hideEmail(email)} />
+      <GenderChoice
+        gender={gender}
+        onChange={(newGender) => updateAccount({ gender: newGender })}
+      />
       <InfoBox
         color="warm"
         title="Why can't I edit my name?"

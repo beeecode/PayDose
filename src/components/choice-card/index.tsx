@@ -5,7 +5,7 @@ import { fonts } from '@/theme/fonts';
 
 type Props = {
   title: string;
-  text: string;
+  text?: string;
   chosen: boolean;
   onPress: () => void;
 };
@@ -26,7 +26,7 @@ export function ChoiceCard({ title, text, chosen, onPress }: Props) {
         </View>
         <Text style={styles.title}>{title}</Text>
       </View>
-      <Text style={styles.text}>{text}</Text>
+      {!!text && <Text style={styles.text}>{text}</Text>}
     </Pressable>
   );
 }

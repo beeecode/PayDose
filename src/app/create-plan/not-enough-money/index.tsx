@@ -15,8 +15,8 @@ import { fonts } from '@/theme/fonts';
 export default function NotEnoughMoneyScreen() {
   const styles = getStyles(useTheme());
   const { available } = useAccount();
-  const { total } = getPlanTotals(getNewPlan());
-  const needed = toNaira(total - available);
+  const { total, fee, toPay } = getPlanTotals(getNewPlan());
+  const needed = toNaira(toPay - available);
 
   function addMoney() {
     updateNewPlan({ waitingForMoney: true });
@@ -28,7 +28,7 @@ export default function NotEnoughMoneyScreen() {
       header="Not enough money"
       icon="wallet"
       title={`You need ${needed} more`}
-      message="Save the full fare to start your plan.">
+      message="Save the full fare and the fee to start your plan.">
       <View style={styles.card}>
         <View style={styles.row}>
           <Text style={styles.label}>Available balance</Text>
@@ -37,6 +37,10 @@ export default function NotEnoughMoneyScreen() {
         <View style={styles.row}>
           <Text style={styles.label}>Fare needed</Text>
           <Text style={styles.value}>{toNaira(total)}</Text>
+        </View>
+        <View style={styles.row}>
+          <Text style={styles.label}>PayDose fee (1.5%)</Text>
+          <Text style={styles.value}>{toNaira(fee)}</Text>
         </View>
         <View style={styles.line} />
         <Text style={styles.label}>Still needed</Text>
