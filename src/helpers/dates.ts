@@ -18,6 +18,11 @@ export function addDays(date: Date, days: number) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
 
+// The Sunday that ends the week of this date. A week runs from Monday to Sunday.
+export function endOfWeek(date: Date) {
+  return addDays(date, (7 - date.getDay()) % 7);
+}
+
 // The same day, with the hours and minutes of another date.
 export function setTime(day: Date, time: Date) {
   return new Date(

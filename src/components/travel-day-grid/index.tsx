@@ -8,7 +8,7 @@ import { type Theme, useTheme } from '@/hooks/use-theme';
 import { getDayStyles } from '@/theme/day-styles';
 import { fonts } from '@/theme/fonts';
 
-// Every travel day of the running plan, under its month. Only future days can be chosen.
+// Every travel day of the running plan, under its month. Only days not yet released can be chosen.
 export function TravelDayGrid({ onChoose }: { onChoose: (day: number) => void }) {
   const theme = useTheme();
   const styles = getStyles(theme);
@@ -35,7 +35,7 @@ export function TravelDayGrid({ onChoose }: { onChoose: (day: number) => void })
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`${formatDayName(date)}, ${status}`}
-                    disabled={day <= plan.currentDay}
+                    disabled={day <= plan.lastReleasedDay}
                     onPress={() => onChoose(day)}
                     style={({ pressed }) => [
                       styles.day,

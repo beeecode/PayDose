@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text } from 'react-native';
 
+import { usePressSpring } from '@/hooks/use-press-spring';
 import { fonts } from '@/theme/fonts';
 
 const icons = {
@@ -17,7 +18,7 @@ type Props = {
   onPress: () => void;
 };
 
-// A round button with its name below it, used on Home and Wallet.
+// A round button with its name below it, used on Home and Wallet. The circle shrinks while pressed.
 export function QuickAction({
   title,
   icon,
@@ -26,14 +27,22 @@ export function QuickAction({
   textColor,
   onPress,
 }: Props) {
+  const press = usePressSpring();
+
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
+      onPressIn={press.onPressIn}
+      onPressOut={press.onPressOut}
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-      <View style={[styles.circle, { backgroundColor: circleColor }]}>
+      <Animated.View
+        style={[
+          styles.circle,
+          { backgroundColor: circleColor, transform: [{ scale: press.scaleTo(0.9) }] },
+        ]}>
         <Image source={icons[icon]} tintColor={iconColor} style={styles.icon} />
-      </View>
+      </Animated.View>
       <Text style={[styles.title, { color: textColor }]}>{title}</Text>
     </Pressable>
   );
@@ -46,7 +55,7 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   pressed: {
-    opacity: 0.7,
+    opacity: 0.85,
   },
   circle: {
     width: 44,

@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { usePressSpring } from '@/hooks/use-press-spring';
 import { type Theme, useTheme } from '@/hooks/use-theme';
 import { colors } from '@/theme/colors';
 import { fonts } from '@/theme/fonts';
@@ -39,26 +40,36 @@ const getLooks = (theme: Theme) => ({
   },
 });
 
-// The main button. Only lime and dark have an arrow.
+// The main button. Only lime and dark have an arrow. It shrinks a little while pressed.
 export function Button({ title, color, small, onPress }: Props) {
   const look = getLooks(useTheme())[color];
+  const press = usePressSpring();
 
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.button,
-        { backgroundColor: look.background },
-        !look.arrow && styles.plainButton,
-        small && styles.smallButton,
-        pressed && styles.pressed,
-      ]}>
-      <Text style={[styles.title, small && styles.smallTitle, { color: look.text }]}>{title}</Text>
-      {look.arrow && (
-        <View style={[styles.circle, { backgroundColor: look.circle }]}>
-          <Image source={look.arrow} style={styles.arrow} />
-        </View>
+      onPressIn={press.onPressIn}
+      onPressOut={press.onPressOut}>
+      {({ pressed }) => (
+        <Animated.View
+          style={[
+            styles.button,
+            { backgroundColor: look.background },
+            !look.arrow && styles.plainButton,
+            small && styles.smallButton,
+            pressed && styles.pressed,
+            { transform: [{ scale: press.scaleTo(0.97) }] },
+          ]}>
+          <Text style={[styles.title, small && styles.smallTitle, { color: look.text }]}>
+            {title}
+          </Text>
+          {look.arrow && (
+            <View style={[styles.circle, { backgroundColor: look.circle }]}>
+              <Image source={look.arrow} style={styles.arrow} />
+            </View>
+          )}
+        </Animated.View>
       )}
     </Pressable>
   );
@@ -80,7 +91,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
   },
   pressed: {
-    opacity: 0.8,
+    opacity: 0.9,
   },
   title: {
     fontFamily: fonts.label,

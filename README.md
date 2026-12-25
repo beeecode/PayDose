@@ -20,9 +20,9 @@ No codebase was available for inspection. This handoff does not prescribe React 
 PayDose protects transport budgets and releases a scheduled daily allowance into an available wallet. The design is transport-only, not a savings/investment product or a general-purpose peer-to-peer wallet.
 
 - One user can hold an available balance and a protected reserve. Total balance is their sum; internal moves must not inflate it.
-- A transport plan specifies name, daily round-trip fare, commuting days, start/end dates or payday, release time, and unused-dose preference.
+- A transport plan specifies name, daily round-trip fare, commuting days, start/end dates or payday, release time, release frequency (every travel day, or once a week) and unused-dose preference.
 - Plan funding moves available money into the protected reserve only after review and authorization; insufficient funds do not create a partially funded plan unless the product explicitly introduces such a state.
-- On scheduled commuting days, the planned dose is released to the available wallet. The user can withdraw the available balance to their own verified bank account. Releases are not direct bank transfers.
+- On scheduled commuting days, the planned dose is released to the available wallet. With weekly release, the fare for the rest of the week (Monday to Sunday) is released on the week's first travel day, so the user can withdraw once a week; unused fare then returns at 11:59 PM on the week's last travel day, and days in a released week can no longer be skipped. The user can withdraw the available balance to their own verified bank account. Releases are not direct bank transfers.
 - Unused-dose preferences are keep available or return to reserve. The exact cut-off, matching of funds, timezone behavior, changes to schedules, leftover treatment at plan completion and exceptional access rules need an approved backend policy. Do not invent them from the UI.
 - Strict reserve protection is intentional. Any exceptional access requires a documented, approved policy; the protected reserve must not become freely withdrawable just because a front-end control exists.
 - Withdrawals must go to the user's own verified bank account. Treat names and account details in screenshots as demo data.

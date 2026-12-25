@@ -11,6 +11,7 @@ import { getUnusedFareText } from '@/helpers/plan';
 
 export default function UnusedFareScreen() {
   const [returnUnused, setReturnUnused] = useState(getNewPlan().returnUnused);
+  const { weekly } = getNewPlan();
   const [reviewOpen, setReviewOpen] = useState(false);
 
   function openReview() {
@@ -34,13 +35,13 @@ export default function UnusedFareScreen() {
         footer={<Button title="Continue" color="blue" onPress={openReview} />}>
         <ChoiceCard
           title="Keep in wallet"
-          text={getUnusedFareText(false)}
+          text={getUnusedFareText(false, weekly)}
           chosen={!returnUnused}
           onPress={() => setReturnUnused(false)}
         />
         <ChoiceCard
           title="Return to saved fare"
-          text={getUnusedFareText(true)}
+          text={getUnusedFareText(true, weekly)}
           chosen={returnUnused}
           onPress={() => setReturnUnused(true)}
         />

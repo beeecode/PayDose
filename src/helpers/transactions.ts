@@ -20,6 +20,7 @@ const info: Record<TransactionKind, TransactionInfo> = {
   topUp: { title: 'Plan top-up', icon: 'lock', tab: 'moves' },
   fee: { title: 'PayDose fee', icon: 'wallet', tab: 'out' },
   dailyFare: { title: 'Daily fare released', icon: 'calendar', tab: 'moves' },
+  weeklyFare: { title: 'Weekly fare released', icon: 'calendar', tab: 'moves' },
   unusedFare: { title: 'Unused fare returned', icon: 'lock', tab: 'moves' },
   leftover: { title: 'Leftover fare moved', icon: 'wallet', tab: 'moves' },
 };
@@ -116,6 +117,14 @@ const details: Record<Exclude<TransactionKind, 'withdrawal'>, Details> = {
     message: 'Saved fare moved into your wallet. No bank transfer.',
     status: { title: 'Released', color: 'green' },
     type: 'Daily fare release',
+    from: savedFare,
+    to: wallet,
+  },
+  weeklyFare: {
+    title: "Your week's fare is ready.",
+    message: 'Saved fare for the rest of the week moved into your wallet. No bank transfer.',
+    status: { title: 'Released', color: 'green' },
+    type: 'Weekly fare release',
     from: savedFare,
     to: wallet,
   },

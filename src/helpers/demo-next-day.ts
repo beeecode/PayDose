@@ -6,7 +6,7 @@ import { getPlan, resetPlan, updatePlan } from '@/data/plan';
 import { getSettings } from '@/data/settings';
 import { addTransaction } from '@/data/transactions';
 import { formatDate, setTime } from '@/helpers/dates';
-import { findNextDay } from '@/helpers/plan';
+import { findNextTravelDay, getRelease } from '@/helpers/plan';
 
 // Unused fare goes back at 11:59 PM. Only the time matters here.
 const END_OF_DAY = new Date(2027, 0, 1, 23, 59);
@@ -15,13 +15,15 @@ const END_OF_DAY = new Date(2027, 0, 1, 23, 59);
 // After the last one, it ends the plan. Returns what happened.
 export function goToNextTravelDay() {
   const plan = getPlan();
-  const { name, dailyFare, travelDays, skipped, payday, currentDay } = plan;
+  const { name, weekly, travelDays, skipped, payday, currentDay, lastReleasedDay } = plan;
   const { returnUnused, todaysFare, releaseTime } = plan;
-  const nextDay = findNextDay(plan);
+  const nextDay = findNextTravelDay(plan);
+  // A new release comes when the released days are used up.
+  const isNewRelease = nextDay === -1 || nextDay > lastReleasedDay;
   let { available, saved } = getAccount();
 
-  // Yesterday's unused fare goes back, if the user chose that.
-  if (returnUnused && todaysFare > 0) {
+  // The unused fare of the last release goes back, if the user chose that.
+  if (returnUnused && todaysFare > 0 && isNewRelease) {
     available -= todaysFare;
     saved += todaysFare;
     const date = setTime(travelDays[currentDay], END_OF_DAY);
@@ -41,12 +43,22 @@ export function goToNextTravelDay() {
 
   const day = travelDays[nextDay];
   setDemoDay(day);
-  const date = setTime(day, releaseTime);
-  const transactionId = addTransaction({ kind: 'dailyFare', amount: dailyFare, date });
-  if (getSettings().fareReminders) {
-    addNotification({ kind: 'fareReady', amount: dailyFare, date, transactionId });
+
+  // With weekly release, the other days of the week only move the date.
+  if (!isNewRelease) {
+    updatePlan({ currentDay: nextDay });
+    return `It is now ${formatDate(day)}. This week's fare is already in your wallet.`;
   }
-  updateAccount({ available: available + dailyFare, saved: saved - dailyFare });
-  updatePlan({ currentDay: nextDay, todaysFare: dailyFare });
-  return `It is now ${formatDate(day)}. Today's fare is ready.`;
+
+  const { lastDay, amount } = getRelease(plan, nextDay);
+  const date = setTime(day, releaseTime);
+  const kind = weekly ? 'weeklyFare' : 'dailyFare';
+  const transactionId = addTransaction({ kind, amount, date });
+  if (getSettings().fareReminders) {
+    const notification = weekly ? 'weeklyFareReady' : 'fareReady';
+    addNotification({ kind: notification, amount, date, transactionId });
+  }
+  updateAccount({ available: available + amount, saved: saved - amount });
+  updatePlan({ currentDay: nextDay, lastReleasedDay: lastDay, todaysFare: amount });
+  return `It is now ${formatDate(day)}. ${weekly ? "This week's" : "Today's"} fare is ready.`;
 }

@@ -5,10 +5,13 @@ import { Button } from '@/components/button';
 import { FormPage } from '@/components/form-page';
 import { InfoBox } from '@/components/info-box';
 import { useAccount } from '@/data/account';
+import { usePlan } from '@/data/plan';
 import { toNaira } from '@/helpers/money';
+import { getReleaseText } from '@/helpers/plan';
 
 export default function AvailableBalanceScreen() {
   const { available, saved } = useAccount();
+  const { weekly } = usePlan();
 
   return (
     <FormPage
@@ -28,7 +31,7 @@ export default function AvailableBalanceScreen() {
       {saved > 0 && (
         <InfoBox
           title="Saved fare is locked"
-          text="You get one day's fare on each travel day. Then you can withdraw it."
+          text={`${getReleaseText(weekly)} Then you can withdraw it.`}
         />
       )}
       <InfoBox

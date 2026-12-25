@@ -10,14 +10,18 @@ import { InfoBox } from '@/components/info-box';
 import { updateDemoChoices, useDemoChoices } from '@/data/demo-choices';
 import { getPlan, usePlan } from '@/data/plan';
 import { goToNextTravelDay } from '@/helpers/demo-next-day';
-import { findNextDay } from '@/helpers/plan';
+import { findNextTravelDay } from '@/helpers/plan';
+
+function getDemoNote(weekly: boolean) {
+  return weekly ? "Releases the week's fare on its first travel day" : "Releases that day's fare";
+}
 
 // Demo only: the user never sees this page. Hold the greeting on Home to open it.
 export default function DemoMenuScreen() {
   const plan = usePlan();
   const { deposit, withdrawal } = useDemoChoices();
   const [message, setMessage] = useState('');
-  const isLastDay = findNextDay(plan) === -1;
+  const isLastDay = findNextTravelDay(plan) === -1;
 
   function goToNextDay() {
     const result = goToNextTravelDay();
@@ -41,7 +45,7 @@ export default function DemoMenuScreen() {
           <IconCard
             icon="calendar"
             title={isLastDay ? 'End the plan' : 'Go to the next travel day'}
-            note={isLastDay ? 'There are no travel days left' : "Releases that day's fare"}
+            note={isLastDay ? 'There are no travel days left' : getDemoNote(plan.weekly)}
             color="plain"
             onPress={goToNextDay}
           />

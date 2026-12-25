@@ -1,15 +1,20 @@
 import { InfoBox } from '@/components/info-box';
-import { getUnusedFareText } from '@/helpers/plan';
+import { getReleaseText, getUnusedFareText } from '@/helpers/plan';
+
+type Props = {
+  returnUnused: boolean;
+  weekly: boolean;
+};
 
 // The rules of a transport plan.
-export function PlanRules({ returnUnused }: { returnUnused: boolean }) {
+export function PlanRules({ returnUnused, weekly }: Props) {
   return (
     <>
       <InfoBox
         title="Strict fare protection"
-        text="You can't withdraw future fare early. You get one day's fare on each travel day."
+        text={`You can't withdraw future fare early. ${getReleaseText(weekly)}`}
       />
-      <InfoBox color="warm" title="Unused fare" text={getUnusedFareText(returnUnused)} />
+      <InfoBox color="warm" title="Unused fare" text={getUnusedFareText(returnUnused, weekly)} />
       <InfoBox
         color="plain"
         title="Changing your plan"

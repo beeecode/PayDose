@@ -12,6 +12,8 @@ const newPlan = createStore({
   payday: undefined as Date | undefined,
   // Only the time matters here, not the date.
   releaseTime: new Date(2027, 0, 1, 6, 0),
+  // True: the week's fare comes on its first travel day. False: one day's fare each travel day.
+  weekly: false,
   // True: unused fare goes back to the saved fare. False: it stays in the wallet.
   returnUnused: false,
   // True when the user left to add money before starting the plan.

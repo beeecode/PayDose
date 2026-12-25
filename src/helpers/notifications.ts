@@ -34,6 +34,16 @@ export function getNotificationInfo(
         status: 'Added to your wallet',
         message: `${money} was added to your wallet in this demo.`,
       };
+    case 'weeklyFareReady':
+      return {
+        icon: 'calendar',
+        title: 'Your weekly fare is ready',
+        note: `${money} released at ${formatTime(date)}`,
+        color: 'orange',
+        label: 'WEEKLY FARE',
+        status: 'Added to your wallet',
+        message: `${money} for the rest of the week was added to your wallet in this demo.`,
+      };
     case 'deposit':
       return {
         icon: 'plus',

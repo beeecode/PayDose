@@ -1,7 +1,14 @@
 import { getNow } from '@/data/demo-day';
 import type { getNewPlan } from '@/data/new-plan';
 import type { getPlan } from '@/data/plan';
-import { addDays, formatDayAndMonth, formatTime, getTravelDays, startOfDay } from '@/helpers/dates';
+import {
+  addDays,
+  endOfWeek,
+  formatDayAndMonth,
+  formatTime,
+  getTravelDays,
+  startOfDay,
+} from '@/helpers/dates';
 import { getFee } from '@/helpers/money';
 
 type NewPlan = ReturnType<typeof getNewPlan>;
@@ -19,10 +26,12 @@ export function getPlanTotals({ morningFare, eveningFare, start, payday, days }:
 export type DayStatus = 'past' | 'ready' | 'saved' | 'skipped';
 
 // Says what is happening with one travel day of the running plan.
-export function getDayStatus({ currentDay, skipped }: Plan, day: number): DayStatus {
+// Ready days have their fare in the wallet. With weekly release, that can be the rest of the week.
+export function getDayStatus(plan: Plan, day: number): DayStatus {
+  const { currentDay, lastReleasedDay, skipped } = plan;
   if (skipped.includes(day)) return 'skipped';
-  if (day === currentDay) return 'ready';
-  return day < currentDay ? 'past' : 'saved';
+  if (day < currentDay) return 'past';
+  return day <= lastReleasedDay ? 'ready' : 'saved';
 }
 
 // Counts the days of the running plan: past, ready, saved and skipped.
@@ -35,6 +44,29 @@ export function getPlanDays(plan: Plan) {
 // Finds the next day that will receive its fare. -1 means there are no more.
 export function findNextDay(plan: Plan) {
   return plan.travelDays.findIndex((_, day) => getDayStatus(plan, day) === 'saved');
+}
+
+// Finds the next travel day that is not skipped. -1 means the plan is over.
+export function findNextTravelDay({ travelDays, currentDay, skipped }: Plan) {
+  return travelDays.findIndex((_, day) => day > currentDay && !skipped.includes(day));
+}
+
+// The fare released on a day: that day only, or the rest of its week.
+// Returns the last day it covers and the amount.
+export function getRelease({ weekly, travelDays, skipped, dailyFare }: Plan, firstDay: number) {
+  let lastDay = firstDay;
+  if (weekly) {
+    const sunday = endOfWeek(travelDays[firstDay]).getTime();
+    while (lastDay + 1 < travelDays.length && travelDays[lastDay + 1].getTime() <= sunday) {
+      lastDay++;
+    }
+  }
+
+  let paidDays = 0;
+  for (let day = firstDay; day <= lastDay; day++) {
+    if (!skipped.includes(day)) paidDays++;
+  }
+  return { lastDay, amount: paidDays * dailyFare };
 }
 
 // Finds the new travel days for a top-up. They start on the old payday.
@@ -64,11 +96,20 @@ export function getNextRelease(plan: Plan) {
   return `${isTomorrow ? 'Tomorrow' : formatDayAndMonth(next)} · ${formatTime(releaseTime)}`;
 }
 
-export function getUnusedFareText(returnUnused: boolean) {
-  return returnUnused
-    ? 'Unused fare goes back to your saved fare at 11:59 PM.'
-    : 'Unused fare stays in your wallet.';
+export function getUnusedFareText(returnUnused: boolean, weekly: boolean) {
+  if (!returnUnused) return 'Unused fare stays in your wallet.';
+  return weekly
+    ? "Unused fare goes back to your saved fare at 11:59 PM on the week's last travel day."
+    : 'Unused fare goes back to your saved fare at 11:59 PM.';
 }
+
+export function getReleaseText(weekly: boolean) {
+  return weekly
+    ? "You get each week's fare on its first travel day."
+    : "You get one day's fare on each travel day.";
+}
+
+export const getReleaseName = (weekly: boolean) => (weekly ? 'Once a week' : 'Every travel day');
 
 // 1 day, or 24 days
 export function countDays(count: number, name = 'day') {

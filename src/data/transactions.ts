@@ -9,6 +9,7 @@ export type TransactionKind =
   | 'topUp'
   | 'fee'
   | 'dailyFare'
+  | 'weeklyFare'
   | 'unusedFare'
   | 'leftover';
 

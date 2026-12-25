@@ -14,7 +14,7 @@ import { fonts } from '@/theme/fonts';
 export default function NotEnoughAvailableMoneyScreen() {
   const styles = getStyles(useTheme());
   const { available, saved } = useAccount();
-  const { active, todaysFare } = usePlan();
+  const { active, todaysFare, weekly } = usePlan();
 
   return (
     <FormPage
@@ -29,7 +29,7 @@ export default function NotEnoughAvailableMoneyScreen() {
         amount={available}
         note={
           todaysFare > 0
-            ? `Includes today's ${toNaira(todaysFare)} fare.`
+            ? `Includes ${weekly ? "this week's" : "today's"} ${toNaira(todaysFare)} fare.`
             : 'The most you can withdraw now.'
         }>
         {active && (

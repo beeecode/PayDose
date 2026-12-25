@@ -7,7 +7,13 @@ import { InfoBox } from '@/components/info-box';
 import { NotificationsSheet } from '@/components/notifications-sheet';
 import { useAccount } from '@/data/account';
 import { usePlan } from '@/data/plan';
-import { countDays, getNextRelease, getUnusedFareText } from '@/helpers/plan';
+import {
+  countDays,
+  findNextDay,
+  getNextRelease,
+  getRelease,
+  getUnusedFareText,
+} from '@/helpers/plan';
 import { useMoney } from '@/hooks/use-money';
 import { colors } from '@/theme/colors';
 
@@ -33,9 +39,13 @@ export default function PlanStartedScreen() {
       </BalanceCard>
       <InfoBox
         title="Next fare release"
-        text={`${getNextRelease(plan)} · ${money(plan.dailyFare)}`}
+        text={`${getNextRelease(plan)} · ${money(getRelease(plan, findNextDay(plan)).amount)}`}
       />
-      <InfoBox color="warm" title="Unused fare" text={getUnusedFareText(plan.returnUnused)} />
+      <InfoBox
+        color="warm"
+        title="Unused fare"
+        text={getUnusedFareText(plan.returnUnused, plan.weekly)}
+      />
       <NotificationsSheet />
     </FormPage>
   );

@@ -99,7 +99,7 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 | 35 | Daily fare | [08.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-554) | Morning + evening = daily fare. One of them can be empty, and each can be up to ₦100,000 | Implemented |
 | 36 | Travel days | [08.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-593) | Monday to Friday already chosen. At least one day is needed | Implemented |
 | 37 | Dates and payday | [08.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-638) | The phone's own date picker. Starts tomorrow or later, up to 3 months. Counts the travel days | Implemented |
-| 38 | Release time | [08.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-676) | The phone's own time picker. Starts at 6:00 AM | Implemented |
+| 38 | Release time | [08.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-676) | The phone's own time picker. Starts at 6:00 AM. Also chooses "Every travel day" (first choice) or "Once a week" release, with the unused-fare choice cards | Implemented |
 | 39 | Unused fare choice | [09.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-710), [09.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-751) | Keep in wallet is already chosen. The other choice returns unused fare at 11:59 PM | Implemented |
 | 40 | Review plan | [09.03](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-792), [09.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-829) | Popup with the real totals, the 1.5% PayDose fee and the total to pay. Also shows the plan name | Implemented |
 | 41 | Protection rules | [10.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-866), [10.02](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-894) | Shows the agreed rules. Step 7 of 7 | Implemented |
@@ -117,7 +117,7 @@ The Figma file has 157 designs, most of them in light and dark. Many are states 
 | 48 | Your plans | [11.01](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-382) | No "New plan" button while a plan is running | Implemented |
 | 49 | Plan details | [11.04](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1204) | The rules link no longer mentions early withdrawals | Implemented |
 | 50 | Travel calendar | [11.05](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1301) | Real dates under each month. Tap a future day to skip it, or to use it again. Skipped days have their own look | Implemented |
-| 51 | Today's fare | [11.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1373) | Main button is Withdraw | Implemented |
+| 51 | Today's fare | [11.06](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1373) | Main button is Withdraw. Called "This week's fare" with weekly release | Implemented |
 | 52 | Saved fare rules | [11.07](https://www.figma.com/design/CD2cjp3FUSXkgKmuuGd00k?node-id=52-1403) | Same rule boxes as row 41. "Special access" box removed | Implemented |
 
 ## 9. Withdraw and bank accounts
@@ -239,6 +239,8 @@ Each one is settled before the screen it affects.
 | 49 | No design for skipping a day or changing a plan, both agreed rules | Build them from our existing components, with no new design | Agreed |
 | 74 | "Leftover saved fare follows your plan rules" is vague | Say it moves to the available balance the next day | Agreed |
 | 79 | No record design for unused fare returning to saved fare | Reuse the transaction details layout | Agreed |
+| 38, 46, 51 | Co-workers withdraw weekly to pay fewer POS charges | Each plan chooses daily or weekly release. Weekly releases the rest of the week (Monday to Sunday) on its first travel day. Unused fare returns at 11:59 PM on the week's last travel day. Released days can't be skipped. Daily stays the first choice | Agreed |
+| All | Make the app feel more interactive, using the "Bring a friend" design's motion | Buttons and Home's round buttons shrink a little while pressed and spring back. Icon cards shrink and their icon pops. On Add money, "Tap to copy" rolls to "Copied" with a small confetti burst. Balances on Home and balance cards count to their new amount. Nothing moves when the phone's Reduce Motion is on. The invite feature itself is not built | Agreed |
 | Installable app | Android needs the `expo-system-ui` package to follow the phone's dark setting. Expo Go does not | Added, with the app ID com.paydose.app and the build settings in eas.json | Agreed |
 | Installable app | The app icon and the phone's launch screen used Expo's default picture. Expo Go does not show them | Done: the icon is the PayDose mark on brand blue (#2045E8), with Android and web versions. The launch screen shows the PayDose logo on brand blue, the same size as the logo animation that follows. Check both in the first installable build | Agreed |
 | 36–44, 54, 65 | The fee. The demo shows ₦0 everywhere | Charge 1.5% of each plan from the first day, shown before the user agrees. Users then never see the price change after launch. The fee is added on top of the plan (and of each top-up), rounded up to whole naira and not refunded. Adding money and withdrawing are free. Now in the screens, with its own "PayDose fee" record in Activity | Agreed |

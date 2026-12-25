@@ -18,6 +18,7 @@ import { openAddMoney } from '@/helpers/open-add-money';
 import { openPlan } from '@/helpers/open-plan';
 import { countDays, getNextRelease, getPlanDays } from '@/helpers/plan';
 import { openWithdraw } from '@/helpers/withdrawal';
+import { useCountingNumber } from '@/hooks/use-counting-number';
 import { useMoney } from '@/hooks/use-money';
 import { type Theme, useTheme } from '@/hooks/use-theme';
 import { colors } from '@/theme/colors';
@@ -30,8 +31,12 @@ export function ActiveHome() {
   const insets = useSafeAreaInsets();
   const money = useMoney();
 
-  const { firstName, available, saved } = useAccount();
+  const account = useAccount();
   const plan = usePlan();
+  // The amounts count to their new values when money moves.
+  const available = useCountingNumber(account.available);
+  const saved = useCountingNumber(account.saved);
+  const fare = useCountingNumber(plan.todaysFare);
   const days = getPlanDays(plan);
   const hasNew = useNotifications().some(({ read }) => !read);
 
@@ -61,7 +66,7 @@ export function ActiveHome() {
           <DemoMenuButton style={styles.greeting}>
             <View style={styles.name}>
               <Text style={styles.hello} numberOfLines={1} accessibilityRole="header">
-                Hello, {firstName}
+                Hello, {account.firstName}
               </Text>
               <WavingHand size={28} />
             </View>
@@ -188,8 +193,10 @@ export function ActiveHome() {
               />
             </View>
             <View style={styles.fareText}>
-              <Text style={styles.fareLabel}>Today&apos;s fare · ready</Text>
-              <Text style={styles.fare}>{money(plan.todaysFare)}</Text>
+              <Text style={styles.fareLabel}>
+                {plan.weekly ? 'This week' : 'Today'}&apos;s fare · ready
+              </Text>
+              <Text style={styles.fare}>{money(fare)}</Text>
             </View>
             <Image
               source={require('@/assets/icons/arrow-right.svg')}
@@ -355,6 +362,7 @@ const getStyles = (theme: Theme) =>
       fontSize: 40,
       lineHeight: 49,
       textAlign: 'center',
+      fontVariant: ['tabular-nums'],
     },
     eye: {
       position: 'absolute',
@@ -381,6 +389,7 @@ const getStyles = (theme: Theme) =>
       fontFamily: fonts.number,
       fontSize: 22,
       lineHeight: 27,
+      fontVariant: ['tabular-nums'],
     },
     divider: {
       width: 1,
@@ -516,6 +525,7 @@ const getStyles = (theme: Theme) =>
       fontFamily: fonts.number,
       fontSize: 24,
       lineHeight: 30,
+      fontVariant: ['tabular-nums'],
     },
     release: {
       minHeight: 49,

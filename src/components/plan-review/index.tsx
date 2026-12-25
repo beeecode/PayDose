@@ -6,7 +6,7 @@ import { Sheet } from '@/components/sheet';
 import { useNewPlan } from '@/data/new-plan';
 import { formatPlanDates, formatTime } from '@/helpers/dates';
 import { toNaira } from '@/helpers/money';
-import { getPlanTotals, getUnusedFareText } from '@/helpers/plan';
+import { getPlanTotals, getReleaseName, getUnusedFareText } from '@/helpers/plan';
 import { type Theme, useTheme } from '@/hooks/use-theme';
 import { fonts } from '@/theme/fonts';
 
@@ -41,6 +41,7 @@ export function PlanReview({ visible, onClose, onNext }: Props) {
           { label: 'Daily fare', value: toNaira(dailyFare) },
           { label: 'Travel days', value: String(travelDays.length) },
           { label: 'Plan dates', value: formatPlanDates(plan.start, plan.payday) },
+          { label: 'Fare release', value: getReleaseName(plan.weekly) },
           { label: 'Fare release time', value: formatTime(plan.releaseTime) },
           { label: 'PayDose fee (1.5%)', value: toNaira(fee) },
           { label: 'Total to pay', value: toNaira(toPay), important: true },
@@ -48,7 +49,7 @@ export function PlanReview({ visible, onClose, onNext }: Props) {
       />
 
       <View style={styles.note}>
-        <Text style={styles.smallText}>{getUnusedFareText(plan.returnUnused)}</Text>
+        <Text style={styles.smallText}>{getUnusedFareText(plan.returnUnused, plan.weekly)}</Text>
       </View>
 
       <Button title="Review savings rules" color="blue" small onPress={onNext} />

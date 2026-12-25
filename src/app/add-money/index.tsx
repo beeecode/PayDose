@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Share, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { ConfettiBurst } from '@/components/confetti-burst';
 import { FormPage } from '@/components/form-page';
 import { IconCard } from '@/components/icon-card';
 import { InfoBox } from '@/components/info-box';
@@ -22,6 +23,8 @@ function addSpaces(number: string) {
 export default function AddMoneyScreen() {
   const { firstName, lastName, bankName, accountNumber } = useAccount();
   const [copied, setCopied] = useState(false);
+  // Goes up each time the number is copied, which plays the confetti.
+  const [copies, setCopies] = useState(0);
 
   // Hides "Copied" after a few seconds.
   useEffect(() => {
@@ -34,6 +37,7 @@ export default function AddMoneyScreen() {
   async function copyNumber() {
     await setStringAsync(accountNumber);
     setCopied(true);
+    setCopies(copies + 1);
     AccessibilityInfo.announceForAccessibility('Copied');
   }
 
@@ -70,14 +74,18 @@ export default function AddMoneyScreen() {
         <Text style={styles.warning}>Demo, do not send money</Text>
       </View>
 
-      <IconCard
-        icon="wallet"
-        title="Copy account number"
-        note={copied ? 'Copied' : 'Tap to copy'}
-        color="plain"
-        end={copied ? 'tick' : 'none'}
-        onPress={copyNumber}
-      />
+      <View>
+        <IconCard
+          icon="wallet"
+          title="Copy account number"
+          note={copied ? 'Copied' : 'Tap to copy'}
+          rollNote
+          color="plain"
+          end={copied ? 'tick' : 'none'}
+          onPress={copyNumber}
+        />
+        <ConfettiBurst play={copies} />
+      </View>
       <IconCard
         icon="share"
         title="Share account details"

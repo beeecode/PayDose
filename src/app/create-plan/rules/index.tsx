@@ -13,7 +13,7 @@ export default function PlanRulesScreen() {
       title="Protect tomorrow."
       subtitle="Read the rules before saving your fare."
       footer={<Button title="Agree & continue" color="blue" onPress={openSaveFare} />}>
-      <PlanRules returnUnused={getNewPlan().returnUnused} />
+      <PlanRules returnUnused={getNewPlan().returnUnused} weekly={getNewPlan().weekly} />
     </FormPage>
   );
 }

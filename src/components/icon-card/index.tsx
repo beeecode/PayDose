@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { RollingText } from '@/components/rolling-text';
+import { usePressSpring } from '@/hooks/use-press-spring';
 import { type Theme, useTheme } from '@/hooks/use-theme';
 import { fonts } from '@/theme/fonts';
 
@@ -43,13 +45,30 @@ type Props = {
   end?: 'arrow' | 'tick' | 'none';
   // Shows money at the end, instead of the arrow. It is green when it starts with +.
   amount?: string;
+  // Rolls the note in when it changes. Only for a note that fits on one line.
+  rollNote?: boolean;
   onPress?: () => void;
 };
 
 // A card with an icon. The arrow means it opens another screen.
-export function IconCard({ icon, title, note, color, end = 'arrow', amount, onPress }: Props) {
+// While pressed, the card shrinks a little and the icon pops.
+export function IconCard({
+  icon,
+  title,
+  note,
+  color,
+  end = 'arrow',
+  amount,
+  rollNote,
+  onPress,
+}: Props) {
   const theme = useTheme();
   const styles = getStyles(theme);
+  const press = usePressSpring();
+  const iconTurn = press.progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '-8deg'],
+  });
 
   function getIconColor() {
     if (icon === 'check' || icon === 'plus') return theme.success;
@@ -59,16 +78,21 @@ export function IconCard({ icon, title, note, color, end = 'arrow', amount, onPr
 
   const content = (
     <>
-      <View style={styles.iconSpace}>
+      <Animated.View
+        style={[
+          styles.iconSpace,
+          { transform: [{ scale: press.scaleTo(1.12) }, { rotate: iconTurn }] },
+        ]}>
         <Image
           source={iconCardIcons[icon]}
           tintColor={getIconColor()}
           style={styles.icon}
         />
-      </View>
+      </Animated.View>
       <View style={styles.text}>
         <Text style={styles.title}>{title}</Text>
-        {note && <Text style={styles.note}>{note}</Text>}
+        {note && rollNote && <RollingText text={note} lineHeight={17} style={styles.note} />}
+        {note && !rollNote && <Text style={styles.note}>{note}</Text>}
       </View>
     </>
   );
@@ -82,24 +106,37 @@ export function IconCard({ icon, title, note, color, end = 'arrow', amount, onPr
       accessibilityRole="button"
       accessibilityState={{ selected: color === 'chosen' }}
       onPress={onPress}
-      style={({ pressed }) => [styles.card, styles[color], pressed && styles.pressed]}>
-      {content}
-      {amount && (
-        <Text style={[styles.amount, amount.startsWith('+') && styles.moneyIn]}>{amount}</Text>
-      )}
-      {end === 'arrow' && !amount && (
-        <Image
-          source={require('@/assets/icons/arrow-right.svg')}
-          tintColor={theme.muted}
-          style={styles.end}
-        />
-      )}
-      {end === 'tick' && (
-        <Image
-          source={require('@/assets/icons/tick.svg')}
-          tintColor={theme.success}
-          style={styles.end}
-        />
+      onPressIn={press.onPressIn}
+      onPressOut={press.onPressOut}>
+      {({ pressed }) => (
+        <Animated.View
+          style={[
+            styles.card,
+            styles[color],
+            pressed && styles.pressed,
+            { transform: [{ scale: press.scaleTo(0.98) }] },
+          ]}>
+          {content}
+          {amount && (
+            <Text style={[styles.amount, amount.startsWith('+') && styles.moneyIn]}>
+              {amount}
+            </Text>
+          )}
+          {end === 'arrow' && !amount && (
+            <Image
+              source={require('@/assets/icons/arrow-right.svg')}
+              tintColor={theme.muted}
+              style={styles.end}
+            />
+          )}
+          {end === 'tick' && (
+            <Image
+              source={require('@/assets/icons/tick.svg')}
+              tintColor={theme.success}
+              style={styles.end}
+            />
+          )}
+        </Animated.View>
       )}
     </Pressable>
   );

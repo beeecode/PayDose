@@ -11,7 +11,7 @@ import { updatePlan } from '@/data/plan';
 import { addTransaction } from '@/data/transactions';
 import { toNaira } from '@/helpers/money';
 import { openOnly } from '@/helpers/open-only';
-import { getPlanTotals, getUnusedFareText } from '@/helpers/plan';
+import { getPlanTotals, getReleaseName, getUnusedFareText } from '@/helpers/plan';
 
 export default function ConfirmPlanScreen() {
   // Keeps the plan on this screen after the form is cleared.
@@ -19,7 +19,7 @@ export default function ConfirmPlanScreen() {
   const [started, setStarted] = useState(false);
 
   const { dailyFare, travelDays, total, fee, toPay } = getPlanTotals(plan);
-  const unusedFareText = getUnusedFareText(plan.returnUnused);
+  const unusedFareText = getUnusedFareText(plan.returnUnused, plan.weekly);
 
   function startPlan() {
     if (!plan.payday) return;
@@ -36,8 +36,10 @@ export default function ConfirmPlanScreen() {
       travelDays,
       payday: plan.payday,
       releaseTime: plan.releaseTime,
+      weekly: plan.weekly,
       returnUnused: plan.returnUnused,
       currentDay: -1,
+      lastReleasedDay: -1,
       skipped: [],
       todaysFare: 0,
     });
@@ -73,6 +75,7 @@ export default function ConfirmPlanScreen() {
           { label: 'Saved fare', value: toNaira(total) },
           { label: 'PayDose fee (1.5%)', value: toNaira(fee) },
           { label: 'Daily fare', value: toNaira(dailyFare) },
+          { label: 'Fare release', value: getReleaseName(plan.weekly) },
           { label: 'Travel days', value: String(travelDays.length), important: true },
         ]}
         note={`${unusedFareText} This is only a demo.`}

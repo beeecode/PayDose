@@ -16,16 +16,17 @@ export default function TodaysFareScreen() {
   const styles = getStyles(useTheme());
   const money = useMoney();
   const { available, saved } = useAccount();
-  const { todaysFare, returnUnused } = usePlan();
+  const { todaysFare, returnUnused, weekly } = usePlan();
+  const fareName = weekly ? "This week's fare" : "Today's fare";
 
   return (
     <FormPage
-      header="Today's fare"
+      header={fareName}
       title="Your fare is ready."
-      subtitle="Today's fare is in your wallet."
+      subtitle={`${fareName} is in your wallet.`}
       footer={<Button title="Withdraw" color="blue" onPress={openWithdraw} />}>
       <View style={styles.fare}>
-        <Text style={styles.label}>TODAY&apos;S AVAILABLE FARE</Text>
+        <Text style={styles.label}>{fareName.toUpperCase()} · AVAILABLE</Text>
         <Text style={styles.amount}>{money(todaysFare)}</Text>
         <Text style={styles.note}>Already in your available balance</Text>
         <Chip text="Released" color="green" />
@@ -35,7 +36,7 @@ export default function TodaysFareScreen() {
         title="Available balance"
         text={`${money(available)} available · ${money(saved)} saved`}
       />
-      <InfoBox color="plain" title="Unused fare" text={getUnusedFareText(returnUnused)} />
+      <InfoBox color="plain" title="Unused fare" text={getUnusedFareText(returnUnused, weekly)} />
     </FormPage>
   );
 }

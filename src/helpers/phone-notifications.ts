@@ -26,6 +26,7 @@ if (!isWeb) {
 // Phone banners start with an emoji. The inbox keeps its own icons.
 const emojis: Record<Notification['kind'], string> = {
   fareReady: '🚌',
+  weeklyFareReady: '🚌',
   deposit: '💰',
   withdrawalSent: '🏦',
   withdrawalFailed: '⚠️',

@@ -6,7 +6,7 @@ import { usePlan } from '@/data/plan';
 
 export default function SavedFareRulesScreen() {
   const { saved } = useAccount();
-  const { returnUnused } = usePlan();
+  const { returnUnused, weekly } = usePlan();
 
   return (
     <FormPage
@@ -21,7 +21,7 @@ export default function SavedFareRulesScreen() {
         chip="Protected"
         canHide
       />
-      <PlanRules returnUnused={returnUnused} />
+      <PlanRules returnUnused={returnUnused} weekly={weekly} />
     </FormPage>
   );
 }

@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Chip } from '@/components/chip';
 import { toNaira } from '@/helpers/money';
+import { useCountingNumber } from '@/hooks/use-counting-number';
 import { useMoney } from '@/hooks/use-money';
 import { type Theme, useTheme } from '@/hooks/use-theme';
 import { fonts } from '@/theme/fonts';
@@ -23,11 +24,13 @@ export function BalanceCard({ label, amount, note, chip, canHide, children }: Pr
   const theme = useTheme();
   const styles = getStyles(theme);
   const money = useMoney();
+  // A number counts to its new value when it changes.
+  const counted = useCountingNumber(typeof amount === 'number' ? amount : 0);
 
   function getText() {
     if (typeof amount === 'string') return amount;
-    if (canHide) return money(amount);
-    return amount === 0 ? '₦0.00' : toNaira(amount);
+    if (canHide) return money(counted);
+    return counted === 0 ? '₦0.00' : toNaira(counted);
   }
 
   return (
@@ -69,6 +72,7 @@ const getStyles = (theme: Theme) =>
       fontSize: 32,
       lineHeight: 40,
       letterSpacing: -0.9,
+      fontVariant: ['tabular-nums'],
     },
     note: {
       marginTop: 15,

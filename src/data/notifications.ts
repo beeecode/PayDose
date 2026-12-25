@@ -4,6 +4,7 @@ import { showOnPhone } from '@/helpers/phone-notifications';
 
 export type NotificationKind =
   | 'fareReady'
+  | 'weeklyFareReady'
   | 'deposit'
   | 'withdrawalSent'
   | 'withdrawalFailed'
